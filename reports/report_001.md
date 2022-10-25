@@ -37,7 +37,10 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
 | 2022-10-22 | 10:00 | dyskusja w zespole |
-
+| 2022-10-15 | 10:00 | dyskusja w zespole wyglądem strony funkcjonalnością |
+| 2022-10-16 | 10:00 | Tworzenie makiety ekranów w kreatorze Figma |
+| 2022-10-22 | 10:00 | Dyskusja nad podziałem pracy przy tworzeniu strony i podstron w HTML i CSS |
+| 2022-10-22 | 10:00 | Tworzenie strony głównej z użyciem HTML i CSS |
 
 ## Zadania planowane na kolejny okres
 **2022-10-26** - **2022-11-09**
@@ -57,4 +60,4 @@ Proces kończenia i dodawania poprawek do makiety strony, zaimplementowanie syst
 
 ### Komorowski Krzysztof (szacowana liczba godzin - 12)
 - Proces dokonywania poprawek w makiecie strony
-- Stworzenie strony do rejestracji
+- Stworzenie strony do rejestracji i tworzenie podstron informacyjncyh
