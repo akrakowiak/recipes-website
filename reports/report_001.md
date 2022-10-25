@@ -11,11 +11,16 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 2022-10-23 | 15:00 | Zaimplementowanie systemu logowania |
 | 2022-10-24 | 21:00 | Zaimplementowanie systemu rejestracji |
 
-### Karpiński Bartosz (łączna liczba przepracowanych godzin - )
+### Karpiński Bartosz (łączna liczba przepracowanych godzin - 10)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-| 2022-10-22 | 10:00 | dyskusja w zespole |
+| 2022-10-8 | 10:00 | dyskusja w zespole nad tematem projektu |
+| 2022-10-15 | 10:00 | dyskusja w zespole nad wyglądem strony funkcjonalnością  |
+| 2022-10-16 | 10:00 | Tworzenie makiety ekranów w kreatorze figma  |
+| 2022-10-22 | 10:00 | Dyskusja nad podziałem pracy przy tworzeniu strony i podstron w html i css |
+| 2022-10-23 | 10:00 | Tworzenie ekranu rejestraci w html i css  |
+
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - )
 
