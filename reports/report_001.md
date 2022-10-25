@@ -15,7 +15,7 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-| 2022-10-8 | 10:00 | dyskusja w zespole nad tematem projektu |
+| 2022-10-08 | 10:00 | dyskusja w zespole nad tematem projektu |
 | 2022-10-15 | 10:00 | dyskusja w zespole nad wyglądem strony funkcjonalnością  |
 | 2022-10-16 | 10:00 | Tworzenie makiety ekranów w kreatorze figma  |
 | 2022-10-22 | 10:00 | Dyskusja nad podziałem pracy przy tworzeniu strony i podstron w html i css |
@@ -26,7 +26,11 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-| 2022-10-22 | 10:00 | dyskusja w zespole |
+| 2022-10-08 | 10:00 | dyskusja w zespole nad tematem projektu |
+| 2022-10-15 | 10:00 | dyskusja w zespole wyglądem strony funkcjonalnością |
+| 2022-10-16 | 18:00 | Tworzenie makiety ekranów w kreatorze Figma |
+| 2022-10-22 | 10:00 | Dyskusja nad podziałem pracy przy tworzeniu strony i podstron w HTML i CSS |
+| 2022-10-22 | 16:00 | Tworzenie strony głównej z użyciem HTML i CSS |
 
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin - )
 
@@ -39,7 +43,7 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 **2022-10-26** - **2022-11-09**
 Proces kończenia i dodawania poprawek do makiety strony, zaimplementowanie systemu logowania/rejestracji wraz z widokami oraz rozpoczęcie procesu tworzenia implementowania kluczowych funkcjonalności strony (wyświetlanie, dodawanie przepisów, itd.)
 
-### Krakowiak Adam (szacowana liczba godzin - )
+### Krakowiak Adam (szacowana liczba godzin - 12)
 - Proces dokonywania poprawek w makiecie strony
 - Stworzenie strony głównej aplikacji
 
@@ -47,10 +51,10 @@ Proces kończenia i dodawania poprawek do makiety strony, zaimplementowanie syst
 - Proces dokonywania poprawek w makiecie strony
 - Stworzenie systemu autoryzacji i funkcji do wyświetlania przepisów
 
-### Karpiński Bartosz (szacowana liczba godzin - )
+### Karpiński Bartosz (szacowana liczba godzin - 12)
 - Proces dokonywania poprawek w makiecie strony
 - Stworzenie strony logowania
 
-### Komorowski Krzysztof (szacowana liczba godzin - )
+### Komorowski Krzysztof (szacowana liczba godzin - 12)
 - Proces dokonywania poprawek w makiecie strony
 - Stworzenie strony do rejestracji
