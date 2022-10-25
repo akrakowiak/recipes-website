@@ -2,19 +2,50 @@
 ## Opis wykonanych prac
 np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wybrane zostało gdyż... Jęzk B wybrany został gdyż...
 
-### Nazwisko Imię 1 (łączna liczba przepracowanych godzin)
+### Czyżewski Mateusz (łączna liczba przepracowanych godzin - 8)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-| 2022-10-07 | 02:30 | czytanie dokumentacji |
-| 2022-10-08 | 00:30 | ciąg dalszy czytania dokumentacji |
-|            | 01:15 | instalacja środowiska |
+| 2022-10-22 | 10:00 | dyskusja w zespole |
+| 2022-10-22 | 12:00 | stworzenie projektu aplikacji |
+| 2022-10-23 | 15:00 | Zaimplementowanie systemu logowania |
+| 2022-10-24 | 21:00 | Zaimplementowanie systemu rejestracji |
+
+### Karpiński Bartosz (łączna liczba przepracowanych godzin - )
+
+| Data |  Czas | Opis zadnia |
+|------|-------|--------------|
+| 2022-10-22 | 10:00 | dyskusja w zespole |
+
+### Krakowiak Adam (łączna liczba przepracowanych godzin - )
+
+| Data |  Czas | Opis zadnia |
+|------|-------|--------------|
+| 2022-10-22 | 10:00 | dyskusja w zespole |
+
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin - )
+
+| Data |  Czas | Opis zadnia |
+|------|-------|--------------|
+| 2022-10-22 | 10:00 | dyskusja w zespole |
 
 
 ## Zadania planowane na kolejny okres
 **2022-10-26** - **2022-11-09**
-Ogólny opis.
+Proces kończenia i dodawania poprawek do makiety strony, zaimplementowanie systemu logowania/rejestracji wraz z widokami oraz rozpoczęcie procesu tworzenia implementowania kluczowych funkcjonalności strony (wyświetlanie, dodawanie przepisów, itd.)
 
-### Nazwisko Imię 1 (szacowana liczba godzin)
-- zadanie 1
-- zadanie 2    
+### Krakowiak Adam (szacowana liczba godzin - )
+- Proces dokonywania poprawek w makiecie strony
+- Stworzenie strony głównej aplikacji
+
+### Czyżewski Mateusz (szacowana liczba godzin - 12)
+- Proces dokonywania poprawek w makiecie strony
+- Stworzenie systemu autoryzacji i funkcji do wyświetlania przepisów
+
+### Karpiński Bartosz (szacowana liczba godzin - )
+- Proces dokonywania poprawek w makiecie strony
+- Stworzenie strony logowania
+
+### Komorowski Krzysztof (szacowana liczba godzin - )
+- Proces dokonywania poprawek w makiecie strony
+- Stworzenie strony do rejestracji
