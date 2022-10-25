@@ -22,7 +22,7 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 2022-10-23 | 10:00 | Tworzenie ekranu rejestraci w html i css  |
 
 
-### Krakowiak Adam (łączna liczba przepracowanych godzin - )
+### Krakowiak Adam (łączna liczba przepracowanych godzin - 10)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
