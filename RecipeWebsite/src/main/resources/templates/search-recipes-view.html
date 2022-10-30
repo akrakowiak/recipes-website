@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="post" action="#" th:action="@{/search-recipes}" th:object="${searchRecipeForm}">
+    <p>Food name</p>
+    <input type="text" th:field="*{foodName}"><br>
+    <p>Diet</p>
+    <span>
+        <input type="radio" th:field="*{diet}" value="" id="radio-button1">
+        <label th:for="*{diet}">All</label>
+    </span>
+    <span th:each="dietLabel : ${dietsList}">
+        <input type="radio" th:field="*{diet}" th:value="${dietLabel}" id="radio-button2">
+        <label th:for="*{diet}" th:text="${dietLabel}"></label>
+    </span>
+    <br>
+    <p>Intorelanted ingredients</p>
+    <input type="text" th:field="*{intolerances}"><br>
+    <p>Exclude ingredients</p>
+    <input type="text" th:field="*{excludedIngredients}"><br>
+    <p>Cuisine</p>
+    <select th:field="*{cuisine}">
+        <option value="">-</option>
+        <option th:each="cuisine : ${cuisinesList}" th:value="${cuisine}" th:text="${cuisine}"></option>
+    </select><br><br>
+    <input type="submit" value="Search recipes"><br><br>
+    <input type="button" value="Recognize food from image">
+</form>
+</body>
+</html>
