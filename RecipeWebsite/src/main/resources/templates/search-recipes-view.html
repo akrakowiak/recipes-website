@@ -2,6 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <script th:src="@{/resources/js/search-recipes-script.js}" type="text/javascript"></script>
     <title>Title</title>
 </head>
 <body>
@@ -10,12 +11,12 @@
     <input type="text" th:field="*{foodName}"><br>
     <p>Diet</p>
     <span>
-        <input type="radio" th:field="*{diet}" value="" id="radio-button1">
-        <label th:for="*{diet}">All</label>
+        <input type="radio" th:field="*{diet}" value="" id="radio-button1" checked="checked">
+        <label>All</label>
     </span>
     <span th:each="dietLabel : ${dietsList}">
-        <input type="radio" th:field="*{diet}" th:value="${dietLabel}" id="radio-button2">
-        <label th:for="*{diet}" th:text="${dietLabel}"></label>
+        <input type="radio" th:field="*{diet}" th:value="${dietLabel}" th:id="|radio-button${dietLabelStat.index + 2}|">
+        <label th:text="${dietLabel}"></label>
     </span>
     <br>
     <p>Intorelanted ingredients</p>
