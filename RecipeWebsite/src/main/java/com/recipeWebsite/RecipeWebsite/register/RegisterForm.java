@@ -32,7 +32,6 @@ public class RegisterForm {
         var entity = new User();
         entity.setEmail(email);
         entity.setPassword(passwordEncoder.encode(password));
-        entity.setLocked(false);
         return entity;
     }
 }

@@ -59,7 +59,7 @@ public class SecurityConfig {
     public TokenBasedRememberMeServices tokenBasedRememberMeServices() {
         var rememberMeService = new TokenBasedRememberMeServices(
                 rememberMeConfig.getKey(), userDetailsService);
-        rememberMeService.setTokenValiditySeconds(86400);
+        rememberMeService.setTokenValiditySeconds(rememberMeConfig.getTokenValidity());
         rememberMeService.setCookieName("remember-me");
         return rememberMeService;
     }

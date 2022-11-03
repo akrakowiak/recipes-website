@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p th:unless="${searchingResult}">There's no any result</p>
+<div id="container" th:if="${searchingResult}">
+    <p th:text="|total results: ${searchingResult.totalResults}|"></p>
+    <div th:each="recipeResult : ${searchingResult.results}" th:remove="tag">
+        <a href="#" th:href="@{/search-recipes/result/{recipeId}(recipeId = ${recipeResult.id})}">
+            <div>
+                <img th:src="|${searchingResult.baseUri}${recipeResult.image}|" alt="food-image" style="width: 400px; height: 300px;">
+                <p>
+                    <b>Title:</b>
+                    <span th:text="${recipeResult.title}"></span>
+                </p>
+                <p>
+                    <b>Time to prepare:</b>
+                    <span th:text="|${recipeResult.readyInMinutes} min|"></span>
+                </p>
+            </div>
+        </a>
+    </a>
+</div>
+<br>
+</body>
+</html>

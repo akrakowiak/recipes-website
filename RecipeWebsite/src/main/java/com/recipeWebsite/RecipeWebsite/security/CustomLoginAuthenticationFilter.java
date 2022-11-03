@@ -1,13 +1,12 @@
 package com.recipeWebsite.RecipeWebsite.security;
 
-import com.github.mateuszczyz.login.LoginForm;
+import com.recipeWebsite.RecipeWebsite.login.LoginForm;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
@@ -26,7 +25,7 @@ public class CustomLoginAuthenticationFilter extends UsernamePasswordAuthenticat
 
         LoginForm loginForm = new LoginForm();
         loginForm.setEmail(request.getParameter("email"));
-        loginForm.setPassword(request.getParameter(SPRING_SECURITY_FORM_PASSWORD_KEY));
+        loginForm.setPassword(request.getParameter("password"));
         loginForm.setRememberMe(request.getParameter("remember-me") != null);
 
         Errors errors = new BeanPropertyBindingResult(loginForm, "form");
