@@ -67,7 +67,7 @@ Szacowana liczba godzin spędzona przy realizacji każdego z kluczowych etapów 
 | 3    |      14         |          14        |         14           |     14            |
 | 4    |      3          |          3         |         3            |     3             |
 
-
+http://recipewebsite-env.eba-snffbhsm.eu-central-1.elasticbeanstalk.com/
 
 
 
