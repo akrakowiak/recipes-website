@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:insert="fragments/application-header :: application-header"></th:block>
+  <link rel="stylesheet" th:href="@{/resources/css/register-view-style.css}">
+  <script th:src="@{/resources/js/form-validation-script.js}"></script>
+</head>
+<body>
+<div id="container">
+  <h2>Registration panel</h2>
+  <form method="post" action="#" th:action="@{/register}" th:object="${form}">
+    <div>
+      <p class="field-label">E-mail:</p>
+      <input type="text" th:field="*{email}">
+      <p id="email-validation-message"></p>
+    </div>
+    <div>
+      <p class="field-label">Password:</p>
+      <input type="password" th:field="*{password}">
+      <p id="password-validation-message"></p>
+    </div>
+    <div>
+      <p class="field-label">Confirm password:</p>
+      <input type="password" th:field="*{confirmPassword}">
+      <p id="confirm-password-validation-message"></p>
+    </div>
+    <input type="submit" value="Create an account">
+    <p class="errorMessage" th:if="${#request.getParameter('invalid-fields-values')}" th:text="#{form.register.invalid-fields-values}"></p>
+    <p class="errorMessage" th:if="${#request.getParameter('user-already-exists')}" th:text="#{form.register.user-already-exists}"></p>
+  </form>
+  <a href="#" th:href="@{/login}">Back to the login page</a>
+</div>
+</body>
+</html>

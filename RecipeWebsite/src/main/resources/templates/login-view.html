@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:insert="fragments/application-header :: application-header"></th:block>
+    <link rel="stylesheet" th:href="@{/resources/css/login-view-style.css}">
+    <script th:src="@{/resources/js/form-validation-script.js}"></script>
+</head>
+<body>
+<div id="container">
+    <h2>Login panel</h2>
+    <form method="post" action="#" th:action="@{/login}">
+        <div>
+            <p class="field-label">E-mail:</p>
+            <input type="text" name="email">
+            <p id="email-validation-message"></p>
+        </div>
+        <div>
+            <p class="field-label">Password: </p>
+            <input type="password" name="password">
+            <p id="password-validation-message"></p>
+        </div>
+        <p id="checkbox-container"><input type="checkbox" name="remember-me">Remember me</p>
+        <input type="submit" value="Sign in">
+        <p class="successMessage" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="errorMessage" th:if="${#request.getParameter('bad-credentials')}" th:text="#{form.login.bad-credentials}"></p>
+        <p class="errorMessage" th:if="${#request.getParameter('account-locked')}" th:text="#{form.login.account-locked}"></p>
+        <p class="errorMessage" th:if="${#request.getParameter('account-disabled')}" th:text="#{form.login.account-disabled}"></p>
+        <p class="errorMessage" th:if="${#request.getParameter('unknown-error')}" th:text="#{form.login.unknown-error}"></p>
+        <p class="errorMessage" th:if="${#request.getParameter('invalid-fields-values')}" th:text="#{form.login.invalid-fields-values}"></p>
+    </form>
+    <a href="#" th:href="@{/register}">Don't have an account? Register one</a>
+    <a href="#" th:href="@{/login}">Back to the home page</a>
+</div>
+</body>
+</html>

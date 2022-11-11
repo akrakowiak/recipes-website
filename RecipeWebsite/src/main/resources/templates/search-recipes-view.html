@@ -31,7 +31,9 @@
         <option th:each="cuisine : ${cuisinesList}" th:value="${cuisine}" th:text="${cuisine}"></option>
     </select><br><br>
     <input type="submit" value="Search recipes"><br><br>
-    <input type="button" value="Recognize food from image">
+    <a href="#" th:href="@{/recognize-food}">
+        <input type="button" value="Recognize food from image">
+    </a>
 </form>
 </body>
 </html>

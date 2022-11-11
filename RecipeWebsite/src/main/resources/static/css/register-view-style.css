@@ -1,0 +1,93 @@
+body {
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135.26deg, #4A9441 24.89%, rgba(74, 148, 65, 0.86849) 60.31%, rgba(74, 148, 65, 0.75) 92.24%);
+    background-attachment: fixed;
+    font-family: Sansation, Lato;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#container {
+    width: 400px;
+    background-color: #F8F8F8;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: center;
+    box-shadow: 0px 3px 4px rgba(26, 26, 26, 0.28);
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+
+#container > form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 75%;
+}
+
+input[type=text], input[type=password] {
+    width: 93%;
+    background: #F8F8F8;
+    border: 2px solid #E7E4E5;
+    border-radius: 10px;
+    padding: 10px;
+    color: #B1B1B1;
+    outline: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+input[type=submit] {
+    border-radius: 10px;
+    margin-top: 25px;
+    margin-bottom: 5px;
+    background-color: #4A9441;
+    color: white;
+    padding: 10px;
+    border: none;
+    filter: drop-shadow(0px 3px 4px rgba(26, 26, 26, 0.22));
+    transition: all .2s;
+}
+
+input[type=submit]:hover {
+    cursor: pointer;
+    background-color: #398330;
+    transition: all .2s;
+}
+
+#container > a {
+    text-decoration: none;
+    color: #47595E;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+#container > h2 {
+    color: #36484E;
+    font-weight: bold;
+}
+
+.field-label {
+    font-size: 15px;
+    color: #36484E;
+    font-weight: bold;
+}
+
+.errorMessage {
+    color: red;
+    font-size: 13px;
+    text-align: center;
+}
+
+#password-validation-message, #email-validation-message, #confirm-password-validation-message {
+    font-size: 13px;
+    color: red;
+}
