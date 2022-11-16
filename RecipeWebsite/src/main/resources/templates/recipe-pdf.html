@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <style>
+        body {
+            padding: 10px 30px 10px 30px;
+            margin: 0;
+            font-family: Sansation;
+        }
+    </style>
+</head>
+<body>
+
+<h1 th:text="${recipe.title}">Spicy hamburger</h1>
+<p id="time-to-prepare" th:text="|Time to prepare: ${recipe.readyInMinutes} min|">Time to prepare: 50 min</p>
+<!-- <img th:src="|data:image/jpg;base64,${base64Image}|" alt="food-image" /> !-->
+<h3>Ingredients:</h3>
+<ul>
+    <li th:each="ingredient : ${recipe.extendedIngredients}"
+        th:text="|${ingredient.name} - ${ingredient.amount} ${ingredient.unit}|">
+    </li>
+</ul>
+<h3>How to prepare:</h3>
+<p th:utext="${recipe.instructions}"></p>
+<h3>Summary:</h3>
+<p th:utext="${recipe.summary}"></p>
+</body>
+</html>
