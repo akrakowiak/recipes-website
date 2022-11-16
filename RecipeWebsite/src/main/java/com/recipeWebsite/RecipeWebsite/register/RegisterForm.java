@@ -20,9 +20,6 @@ public class RegisterForm {
     private String email;
 
     @NotEmpty
-    private String username;
-
-    @NotEmpty
     private String password;
 
     @NotEmpty

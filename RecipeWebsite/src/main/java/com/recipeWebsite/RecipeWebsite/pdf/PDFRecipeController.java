@@ -1,12 +1,11 @@
 package com.recipeWebsite.RecipeWebsite.pdf;
 
-import com.itextpdf.text.DocumentException;
+import com.lowagie.text.DocumentException;
 import com.recipeWebsite.RecipeWebsite.recipe.api.RecipeApiService;
 import com.recipeWebsite.RecipeWebsite.recipe.api.RecipeDetail;
 import com.recipeWebsite.RecipeWebsite.recipe.api.config.RecipeApiConfig;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.InputStreamResource;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,16 +16,20 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 
+import static org.springframework.http.MediaType.APPLICATION_PDF;
+
 @Controller
 @RequiredArgsConstructor
 public class PDFRecipeController {
+
     private final RecipeApiConfig recipeApiConfig;
     private final RecipeApiService recipeApiService;
     private final PDFRecipeGenerator pdfRecipeGenerator;
 
-    @GetMapping("/download/{recipeId}")
+
+    @GetMapping("/recipes/download/{recipeId}")
     public ResponseEntity<InputStreamResource> downloadPdfFileWithRecipe(@PathVariable long recipeId)
-            throws IOException, com.lowagie.text.DocumentException {
+            throws IOException, DocumentException {
         Response<RecipeDetail> apiResponse = recipeApiService.getRecipeDetail(
                 recipeId,
                 recipeApiConfig.getKey(),
@@ -41,10 +44,9 @@ public class PDFRecipeController {
                 new FileInputStream(generatedPDF));
 
         return ResponseEntity.ok()
-                .header("Content-Disposition",
-                        String.format("attachment; filename=\"%s\"", generatedPDF.getName()))
+                .header("Content-Disposition","attachment; filename=recipe.pdf")
                 .contentLength(generatedPDF.length())
-                .contentType(MediaType.APPLICATION_PDF)
+                .contentType(APPLICATION_PDF)
                 .body(inputResource);
     }
 }

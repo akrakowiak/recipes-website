@@ -3,6 +3,7 @@ package com.recipeWebsite.RecipeWebsite.recipe.search;
 import com.recipeWebsite.RecipeWebsite.recipe.api.RecipeApiService;
 import com.recipeWebsite.RecipeWebsite.recipe.api.RecipeDetail;
 import com.recipeWebsite.RecipeWebsite.recipe.api.SearchRecipeResult;
+import com.recipeWebsite.RecipeWebsite.recipe.api.config.RecipeApiConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -16,7 +17,6 @@ import retrofit2.Response;
 import javax.validation.Valid;
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -24,8 +24,9 @@ import java.util.Optional;
 @SessionAttributes({"searchingResult"})
 @Controller
 public class SearchRecipeController {
-    private static final int RECIPES_PER_PAGE = 10;
+    private static final int RECIPES_PER_PAGE = 100;
     private final RecipeApiService recipeApiService;
+    private final RecipeApiConfig recipeApiConfig;
 
     @GetMapping
     public String getSearchRecipesView(
@@ -40,7 +41,7 @@ public class SearchRecipeController {
             BindingResult bindingResult, Model model) throws IOException {
 
         log.info("Searching recipe by {}", searchRecipeForm);
-        if(bindingResult.hasErrors()) {
+        if (bindingResult.hasErrors()) {
             return "search-recipes-view";
         }
 
@@ -50,10 +51,12 @@ public class SearchRecipeController {
                 searchRecipeForm.getExcludedIngredients(),
                 searchRecipeForm.getIntolerances(),
                 searchRecipeForm.getCuisine(),
-                RECIPES_PER_PAGE);
+                RECIPES_PER_PAGE,
+                recipeApiConfig.getKey(),
+                recipeApiConfig.getHost());
 
         Response<SearchRecipeResult> apiResponse = apiRequest.execute();
-        if(!apiResponse.isSuccessful()) {
+        if (!apiResponse.isSuccessful()) {
             throw new IllegalStateException("could not connect with recipes api");
         }
 
@@ -63,8 +66,12 @@ public class SearchRecipeController {
 
     @GetMapping("/result/{recipeId}")
     public String getDetailRecipeInformation(@PathVariable long recipeId, Model model) throws IOException {
-        Response<RecipeDetail> apiResponse = recipeApiService.getRecipeDetail(recipeId).execute();
-        if(!apiResponse.isSuccessful()) {
+        Response<RecipeDetail> apiResponse = recipeApiService.getRecipeDetail(
+                        recipeId,
+                        recipeApiConfig.getKey(),
+                        recipeApiConfig.getHost())
+                .execute();
+        if (!apiResponse.isSuccessful()) {
             throw new IllegalStateException("could not connect with recipes api");
         }
         model.addAttribute("recipeDetail", apiResponse.body());
@@ -88,7 +95,7 @@ public class SearchRecipeController {
 
     @ModelAttribute("dietsList")
     public List<String> diets() {
-        return List.of("Vegan", "Vegetarian");
+        return List.of("All","Vegan", "Vegetarian");
     }
 
     @ModelAttribute("cuisinesList")

@@ -1,12 +1,11 @@
 package com.recipeWebsite.RecipeWebsite.recipe.search;
 
-import net.bytebuddy.pool.TypePool;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.io.IOException;
 
-@ControllerAdvice
+@ControllerAdvice(assignableTypes = SearchRecipeController.class)
 public class SearchRecipeControllerAdvice {
 
     // error with attempt to connection to the api or retrieve data from there

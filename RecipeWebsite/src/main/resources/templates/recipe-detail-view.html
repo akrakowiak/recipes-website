@@ -1,29 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Title</title>
-</head>
-<body>
-    <div id="container" th:object="${recipeDetail}" style="width: 500px;">
-        <p>
-            <img src="#" alt="food-image" th:src="*{image}" width="400px" height="300px">
-        </p>
-        <p>
-            <b>Title:</b>
-            <span th:text="*{title}"></span>
-        </p>
-        <p>
-            <b>Time to prepare:</b>
-            <span th:text="|*{readyInMinutes} min|"></span>
-        </p>
-        <b>Summary:</b>
-        <p th:utext="*{summary}"></p>
-        <b>Instructions:</b>
-        <p th:utext="*{instructions}"></p>
-        <b>Ingredients:</b>
-        <br><br>
-        <li th:each="ingredient : *{extendedIngredients}" th:text="|${ingredient.name} - ${ingredient.amount} ${ingredient.unit}|"></li>
+  </head>
+  <body>
+    <div id="container" th:object="${recipeDetail}" style="width: 500px">
+      <p>
+        <img
+          src="#"
+          alt="food-image"
+          th:src="*{image}"
+          width="400px"
+          height="300px"
+        />
+      </p>
+      <p>
+        <b>Title:</b>
+        <span th:text="*{title}"></span>
+      </p>
+      <p>
+        <b>Time to prepare:</b>
+        <span th:text="|*{readyInMinutes} min|"></span>
+      </p>
+      <b>Summary:</b>
+      <p th:utext="*{summary}"></p>
+      <b>Instructions:</b>
+      <p th:utext="*{instructions}"></p>
+      <b>Ingredients:</b>
+      <br /><br />
+      <li
+        th:each="ingredient : *{extendedIngredients}"
+        th:text="|${ingredient.name} - ${ingredient.amount} ${ingredient.unit}|"
+      ></li>
     </div>
-</body>
+    <p>
+      <a
+        href="#"
+        th:href="@{/recipes/download/{recipeId}(recipeId = ${recipeDetail.id})}"
+      >
+        <button>download pdf</button>
+      </a>
+    </p>
+  </body>
 </html>

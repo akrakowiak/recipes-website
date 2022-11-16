@@ -34,8 +34,13 @@ public class SecurityConfig {
         loginAuthFilter.setRememberMeServices(tokenBasedRememberMeServices());
 
         return http
+                .csrf().ignoringAntMatchers("/h2-console/**")
+                .and()
+                .headers().frameOptions().sameOrigin()
+                .and()
                 .addFilter(loginAuthFilter)
                 .authorizeRequests()
+                    .antMatchers("/h2-console/**").permitAll()
                     .anyRequest().permitAll()
                 .and()
                 .formLogin()
