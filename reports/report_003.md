@@ -45,7 +45,7 @@ Wykonanie strony głównej apikacji i zintegrowanie jej z pozostałymi podstrona
 - Implementacja aplikacji na serwer
 
 ### Karpiński Bartosz (szacowana liczba godzin - 12)
-- 
+- stworzenie ekranu wyszukiwania
 
 ### Komorowski Krzysztof (szacowana liczba godzin - 12)
 - 
