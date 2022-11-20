@@ -12,11 +12,12 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 2022-10-10 | 16:00 | Zintegrowanie ekranów logowania i rejestacji z systemem autoryzacji |
 | 2022-10-10 | 18:00 | Stworzenie walidacji pól formularzy |
 
-### Karpiński Bartosz (łączna liczba przepracowanych godzin - 10)
+### Karpiński Bartosz (łączna liczba przepracowanych godzin - 7)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  | Praca nad ekranem rejestracji |
+| 2022-11-13 |5  | Poprawa responsywności ekrannu rejestracji|
+ 2022-11-14 |2  | Poprawa responsywności ekrannu rejestracji|
 
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - 10)
