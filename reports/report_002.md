@@ -14,7 +14,8 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  | Praca nad ekranem rejestracji |
+| 2022-11-06  | 5 | Praca nad ekranem rejestracji |
+| 2022-11-07  | 5 | Praca nad ekranem rejestracji |
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - 10)
 
