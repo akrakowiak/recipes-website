@@ -33,7 +33,10 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  | Praca nad ekranem logowania | 
+| 2022-11-11 |20:00| Praca nad ekranem logowania | 
+| 2022-11-13 |12:00| Praca nad ekranem inforamcyjnym | 
+| 2022-11-19 |20:00| Praca nad ekranem logowania i grafiką |
+| 2022-11-20 |20:00| Praca nad arkuszem stylów |
 
 ## Zadania planowane na kolejny okres
 **2022-11-16** - **2022-11-23**
@@ -51,4 +54,5 @@ Wykonanie strony głównej apikacji i zintegrowanie jej z pozostałymi podstrona
 - stworzenie ekranu wyszukiwania
 
 ### Komorowski Krzysztof (szacowana liczba godzin - 12)
-- 
+- Tworzenie i praca nad arkuszem stylów
+- Praca nad stronami pobocznymi i panelem informacyjnym
