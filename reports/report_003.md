@@ -24,7 +24,10 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  | Praca nad ekranem głównym aplikacji | 
+| 2022-11-17 | 2 | Praca nad ekranem głównym aplikacji | 
+| 2022-11-19 | 2 | Praca nad ekranem głównym aplikacji | 
+| 2022-11-21 | 1 | Praca nad ekranem głównym aplikacji |
+| 2022-11-22 | 1 | Praca nad ekranem głównym aplikacji | 
 
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin - )
 
