@@ -9,7 +9,7 @@
 <div id="container" th:if="${searchingResult}">
     <p th:text="|total results: ${searchingResult.totalResults}|"></p>
     <div th:each="recipeResult : ${searchingResult.results}" th:remove="tag">
-        <a href="#" th:href="@{/search-recipes/result/{recipeId}(recipeId = ${recipeResult.id})}">
+        <a href="#" th:href="@{/recipes/search/result/{recipeId}(recipeId = ${recipeResult.id})}">
             <div>
                 <img th:src="|${searchingResult.baseUri}${recipeResult.image}|" alt="food-image" style="width: 400px; height: 300px;">
                 <p>

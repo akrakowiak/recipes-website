@@ -6,16 +6,31 @@
       name="viewport"
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
+    <title>Recipe website</title>
+    <link rel="icon" type="image/png" th:href="@{/resources/assets/images/hamburger-favicon.png}" />
     <style th:fragment="fonts-style">
       @font-face {
         font-family: Sansation;
+        font-weight: 400;
         src: url("[(@{/resources/assets/fonts/sansation/Sansation_Regular.ttf})]");
+      }
+
+      @font-face {
+        font-family: Sansation;
+        font-weight: 300;
+        src: url("[(@{/resources/assets/fonts/sansation/Sansation_Light.ttf})]");
+      }
+
+      * {
+        font-family: Sansation;
+        font-weight: 400;
       }
 
       input,
       button {
         font-family: inherit;
       }
+
     </style>
   </head>
 </html>
