@@ -1,0 +1,47 @@
+# Okres od 2022-11-16 do 2022-11-22
+## Opis wykonanych prac
+np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wybrane zostało gdyż... Jęzk B wybrany został gdyż...
+
+### Czyżewski Mateusz (łączna liczba przepracowanych godzin - 12)
+
+| Data |  Czas | Opis zadnia |
+|------|-------|--------------|
+| 18.11.2022 | 16:00 | Dopracowanie szablonu pliku PDF z przepisami |
+| 20.11.2022 | 20:00 | Integracja strony głównej aplikacji z systemem uwierzytelniania |
+| - | - | Praca nad funkcją dodawania własnego przepisu |
+
+### Karpiński Bartosz (łączna liczba przepracowanych godzin - 8
+
+| Data |  Czas | Opis zadnia |
+|------|-------|--------------|
+|  |  | Praca nad ekranem informacji |
+
+
+### Krakowiak Adam (łączna liczba przepracowanych godzin - 8)
+
+| Data |  Czas | Opis zadnia |
+|------|-------|--------------|
+|  |  | Praca nad ekranem głównym aplikacji | 
+
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin - 4)
+
+| Data |  Czas | Opis zadnia |
+|------|-------|--------------|
+|  |  |  | 
+
+## Zadania planowane na kolejny okres
+**2022-11-23** - **2022-11-29**
+Kontynuacja prac nad funkcją dodawania własnego przepisu oraz dokończenie stron z wyszukiwanymi przepisami i informacjami o aplikacji
+
+### Krakowiak Adam (szacowana liczba godzin - 12)
+- 
+
+### Czyżewski Mateusz (szacowana liczba godzin - 12)
+- Praca nad funkcją dodawania przepisu
+- prac nad funkcją rozpoznawania jedzenia
+
+### Karpiński Bartosz (szacowana liczba godzin - 12)
+- 
+
+### Komorowski Krzysztof (szacowana liczba godzin - 12)
+- 
