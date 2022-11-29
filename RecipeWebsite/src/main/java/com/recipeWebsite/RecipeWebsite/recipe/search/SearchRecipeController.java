@@ -1,32 +1,36 @@
 package com.recipeWebsite.RecipeWebsite.recipe.search;
 
-import com.recipeWebsite.RecipeWebsite.recipe.api.RecipeApiService;
-import com.recipeWebsite.RecipeWebsite.recipe.api.RecipeDetail;
-import com.recipeWebsite.RecipeWebsite.recipe.api.SearchRecipeResult;
-import com.recipeWebsite.RecipeWebsite.recipe.api.config.RecipeApiConfig;
+import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
+import com.recipeWebsite.RecipeWebsite.recipe.RecipeService;
+import com.recipeWebsite.RecipeWebsite.recipe.cuisine.CuisineService;
+import com.recipeWebsite.RecipeWebsite.recipe.diet.DietRepository;
+import com.recipeWebsite.RecipeWebsite.recipe.diet.DietService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.support.SessionStatus;
-import retrofit2.Call;
-import retrofit2.Response;
 
 import javax.validation.Valid;
 import java.io.IOException;
 import java.util.List;
 
+import static org.springframework.http.MediaType.*;
+
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping("/search-recipes")
+@RequestMapping("/recipes/search")
 @SessionAttributes({"searchingResult"})
 @Controller
 public class SearchRecipeController {
-    private static final int RECIPES_PER_PAGE = 100;
-    private final RecipeApiService recipeApiService;
-    private final RecipeApiConfig recipeApiConfig;
+
+    private final RecipeService recipeService;
+    private final DietService dietService;
+    private final CuisineService cuisineService;
 
     @GetMapping
     public String getSearchRecipesView(
@@ -37,44 +41,25 @@ public class SearchRecipeController {
 
     @PostMapping
     public String searchRecipes(
-            @Valid @ModelAttribute SearchRecipeForm searchRecipeForm,
+            @Valid @ModelAttribute SearchRecipeForm form,
             BindingResult bindingResult, Model model) throws IOException {
 
-        log.info("Searching recipe by {}", searchRecipeForm);
+        log.info("Searching recipe by {}", form);
         if (bindingResult.hasErrors()) {
             return "search-recipes-view";
         }
 
-        Call<SearchRecipeResult> apiRequest = recipeApiService.searchRecipes(
-                searchRecipeForm.getFoodName(),
-                searchRecipeForm.getDiet(),
-                searchRecipeForm.getExcludedIngredients(),
-                searchRecipeForm.getIntolerances(),
-                searchRecipeForm.getCuisine(),
-                RECIPES_PER_PAGE,
-                recipeApiConfig.getKey(),
-                recipeApiConfig.getHost());
-
-        Response<SearchRecipeResult> apiResponse = apiRequest.execute();
-        if (!apiResponse.isSuccessful()) {
-            throw new IllegalStateException("could not connect with recipes api");
-        }
-
-        model.addAttribute("searchingResult", apiResponse.body());
-        return "redirect:/search-recipes/result";
+        model.addAttribute("searchingResult", recipeService.getRecipes(form));
+        return "redirect:/recipes/search/result";
     }
 
-    @GetMapping("/result/{recipeId}")
-    public String getDetailRecipeInformation(@PathVariable long recipeId, Model model) throws IOException {
-        Response<RecipeDetail> apiResponse = recipeApiService.getRecipeDetail(
-                        recipeId,
-                        recipeApiConfig.getKey(),
-                        recipeApiConfig.getHost())
-                .execute();
-        if (!apiResponse.isSuccessful()) {
-            throw new IllegalStateException("could not connect with recipes api");
+    @GetMapping("/result/{id}")
+    public String getDetailRecipeInformation(@PathVariable long id, Model model) {
+        Recipe recipe = recipeService.getRecipeById(id);
+        if(recipe == null) {
+            throw new NullPointerException("There is no recipe with this api");
         }
-        model.addAttribute("recipeDetail", apiResponse.body());
+        model.addAttribute("recipe", recipe);
         return "recipe-detail-view";
     }
 
@@ -88,42 +73,15 @@ public class SearchRecipeController {
         return "search-recipes-result-view";
     }
 
-    @ModelAttribute("recipesPerPage")
-    public int recipesPerPage() {
-        return RECIPES_PER_PAGE;
-    }
-
     @ModelAttribute("dietsList")
     public List<String> diets() {
-        return List.of("All","Vegan", "Vegetarian");
+        List<String> diets = dietService.getDiets();
+        diets.add(0, "All");
+        return diets;
     }
 
     @ModelAttribute("cuisinesList")
     public List<String> cuisines() {
-        return List.of(
-                "african",
-                "chinese",
-                "japanese",
-                "korean",
-                "vietnamese",
-                "thai",
-                "indian",
-                "british",
-                "irish",
-                "french",
-                "italian",
-                "mexican",
-                "spanish",
-                "middle eastern",
-                "jewish",
-                "american",
-                "cajun",
-                "southern",
-                "greek",
-                "german",
-                "nordic",
-                "eastern european",
-                "caribbean",
-                "latin american");
+        return cuisineService.getCuisines();
     }
 }

@@ -18,4 +18,5 @@ public @interface ConfirmPassword {
     Class<?>[] groups() default {};
 
     Class<? extends Payload>[] payload() default {};
+
 }

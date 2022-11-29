@@ -9,8 +9,8 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class SearchRecipeResult {
-    private List<Recipe> results;
+public class RecipesIdentifiesResponse {
+    private List<RecipeIdentifier> results;
     private String baseUri;
     private int offset;
     private int number;

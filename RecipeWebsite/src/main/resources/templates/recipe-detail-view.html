@@ -5,23 +5,23 @@
     <title>Title</title>
   </head>
   <body>
-    <div id="container" th:object="${recipeDetail}" style="width: 500px">
+    <div id="container" th:object="${recipe}" style="width: 500px">
       <p>
         <img
           src="#"
           alt="food-image"
-          th:src="*{image}"
+          th:src="@{/recipes/image/{id}(id = ${recipe.id})}"
           width="400px"
           height="300px"
         />
       </p>
       <p>
         <b>Title:</b>
-        <span th:text="*{title}"></span>
+        <span th:text="*{foodName}"></span>
       </p>
       <p>
         <b>Time to prepare:</b>
-        <span th:text="|*{readyInMinutes} min|"></span>
+        <span th:text="|*{timeToPrepare} min|"></span>
       </p>
       <b>Summary:</b>
       <p th:utext="*{summary}"></p>
@@ -30,14 +30,14 @@
       <b>Ingredients:</b>
       <br /><br />
       <li
-        th:each="ingredient : *{extendedIngredients}"
+        th:each="ingredient : *{ingredients}"
         th:text="|${ingredient.name} - ${ingredient.amount} ${ingredient.unit}|"
       ></li>
     </div>
     <p>
       <a
         href="#"
-        th:href="@{/recipes/download/{recipeId}(recipeId = ${recipeDetail.id})}"
+        th:href="@{/recipes/download/{recipeId}(recipeId = ${recipe.id})}"
       >
         <button>download pdf</button>
       </a>

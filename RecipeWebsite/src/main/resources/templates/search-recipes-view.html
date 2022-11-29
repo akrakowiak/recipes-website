@@ -52,10 +52,10 @@
           </div>
         </span>
         <br />
-        <p class="form-header">Intorelanted ingredients:</p>
-        <input type="text" th:field="*{intolerances}" /><br />
         <p class="form-header">Exclude ingredients:</p>
         <input type="text" th:field="*{excludedIngredients}" /><br />
+        <p class="form-header">Time to prepare (max minutes):</p>
+        <input type="number" th:field="*{timeToPrepare}" /><br />
         <p class="form-header">Cuisine:</p>
         <select th:field="*{cuisine}">
           <option value="">-</option>

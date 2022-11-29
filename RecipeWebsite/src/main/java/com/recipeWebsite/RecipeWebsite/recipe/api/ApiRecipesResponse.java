@@ -4,14 +4,13 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class Recipe {
-    private long id;
-    private int servings;
-    private int readyInMinutes;
-    private String title;
-    private String sourceUrl;
-    private String image;
+public class ApiRecipesResponse {
+
+    private List<ApiRecipe> results;
+
 }

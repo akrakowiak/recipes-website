@@ -1,7 +1,8 @@
 package com.recipeWebsite.RecipeWebsite.pdf;
 
+
 import com.lowagie.text.DocumentException;
-import com.recipeWebsite.RecipeWebsite.recipe.api.RecipeDetail;
+import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -23,13 +24,17 @@ import static org.springframework.web.servlet.support.ServletUriComponentsBuilde
 @RequiredArgsConstructor
 @Component
 public class PDFRecipeGenerator {
+
     private static final String FONT_URL = "/resources/assets/fonts/sansation/Sansation_Regular.ttf";
     private final TemplateEngine templateEngine;
     private final ServletContext servletContext;
 
-    public File generateFile(RecipeDetail recipe) throws IOException, DocumentException {
+
+    public File generateFile(Recipe recipe) throws IOException, DocumentException {
+        String serverUrl = fromCurrentContextPath().build().toUriString();
         Context context = new Context();
         context.setVariable("recipe", recipe);
+        context.setVariable("imageUrl", serverUrl + "/recipes/image/" + recipe.id);
         String pdfContent = templateEngine.process("recipe-pdf", context);
 
         String fileName = new Date().getTime() + ".pdf";
@@ -37,9 +42,7 @@ public class PDFRecipeGenerator {
 
         ITextRenderer renderer = new ITextRenderer();
         ITextFontResolver fontResolver = renderer.getFontResolver();
-        String serverUrl = fromCurrentContextPath().build().toUriString();
         fontResolver.addFont(serverUrl + FONT_URL,true);
-
         SharedContext sharedContext = renderer.getSharedContext();
         sharedContext.setPrint(true);
         sharedContext.setInteractive(true);

@@ -52,19 +52,40 @@
             height: 65px;
             box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
             background-color: white;
+            padding: 0 10px 0 10px;
+            box-sizing: border-box;
             display: flex;
             flex-direction: row;
         }
 
         #logo {
-            flex-basis: 10%;
+            flex-basis: 20%;
             display: flex;
             align-items: center;
             padding: 12px;
+            color: #4A9441;
+            font-size: 30px;
+            font-family: NerkoOne;
+        }
+
+        #logo-box {
+            font-family: NerkoOne;
+            height: 35px;
+            background-color: #4A9441;
+            font-weight: 200w;
+            border-radius: 5px;
+            margin-left: 8px;
+            color: white;
+            font-size: 25px;
+            padding: 2px 30px 2px 30px;
+            filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.25));
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         #header-center-options {
-            flex-basis: 40%;
+            flex-basis: 30%;
             height: 65px;
             display: flex;
             flex-direction: row;
@@ -72,7 +93,7 @@
         }
 
         #header-center-options > a {
-            font-size: 17px;
+            font-size: 18px;
             margin-right: 15px;
             margin-left: 15px;
             color: #D0D0D0;
@@ -116,8 +137,8 @@
             border-radius: 5px;
             filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.25));
             transition: all .2s;
-            font-weight: w200;
-            margin-right: 5px;
+            font-weight: 400;
+            margin-right: 15px;
         }
 
         #add-recipe-button:hover {
@@ -163,11 +184,10 @@
         #container-left-side > h1 {
             font-size: 45px;
             color: white;
-            font-weight: normal;
         }
 
         #container-left-side > h3 {
-            font-size: 30px;
+            font-size: 32px;
             color: white;
             font-weight: lighter;
         }
@@ -203,9 +223,13 @@
 <div id="circle"></div>
 <div id="header">
     <div id="logo">
-        Logo
+        RECIPE
+        <div id="logo-box">
+            WEBSITE
+        </div>
     </div>
     <div id="header-center-options">
+        <a href="#" th:href="@{/recipes/user}" sec:authorize="hasRole('ROLE_USER')">Your recipes</a>
         <a href="#" th:href="@{/recipes/random}">Random recipe</a>
         <a href="#" th:href="@{/about}">About application</a>
     </div>
@@ -215,12 +239,12 @@
                 <img src="#" th:src=@{/resources/assets/images/search-icon.png} alt="search recipe icon">
             </a>
         </div>
-        <button id="add-recipe-button" sec:authorize="isAuthenticated()">+ Add recipe</button>
+        <button id="add-recipe-button" sec:authorize="isAuthenticated()">Add recipe</button>
         <button id="login-button" sec:authorize="!isAuthenticated()">
             <a href="#" th:href="@{/login}">Sign in</a>
         </button>
-        <form method="post" action="#" th:action="@{/logout}" sec:authorize="isAuthenticated()">
-            <button id="logout-button">Sign out</button>
+        <form method="post" action="#" th:action="@{/logout}" sec:authorize="hasRole('ROLE_USER')">
+            <input type="submit" id="logout-button" value="Sign out">
         </form>
     </div>
 </div>
@@ -228,7 +252,7 @@
     <div id="container-left-side">
         <h1>Lorem ipsum dolor</h1>
         <h3>
-            There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
+            There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable.
         </h3>
     </div>
     <div id="container-right-side">

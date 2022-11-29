@@ -7,18 +7,17 @@
 <body>
 <p th:unless="${searchingResult}">There's no any result</p>
 <div id="container" th:if="${searchingResult}">
-    <p th:text="|total results: ${searchingResult.totalResults}|"></p>
-    <div th:each="recipeResult : ${searchingResult.results}" th:remove="tag">
-        <a href="#" th:href="@{/recipes/search/result/{recipeId}(recipeId = ${recipeResult.id})}">
+    <div th:each="recipe : ${searchingResult}" th:remove="tag">
+        <a href="#" th:href="@{/recipes/search/result/{recipeId}(recipeId = ${recipe.id})}">
             <div>
-                <img th:src="|${searchingResult.baseUri}${recipeResult.image}|" alt="food-image" style="width: 400px; height: 300px;">
+                <img th:src="@{/recipes/image/{id}(id = ${recipe.id})}" alt="food-image" style="width: 400px; height: 300px;">
                 <p>
                     <b>Title:</b>
-                    <span th:text="${recipeResult.title}"></span>
+                    <span th:text="${recipe.foodName}"></span>
                 </p>
                 <p>
                     <b>Time to prepare:</b>
-                    <span th:text="|${recipeResult.readyInMinutes} min|"></span>
+                    <span th:text="|${recipe.timeToPrepare} min|"></span>
                 </p>
             </div>
         </a>

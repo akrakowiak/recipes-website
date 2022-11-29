@@ -14,7 +14,8 @@ public class SearchRecipeForm {
     @NotEmpty(message = "{search-recipes.empty-food-name}")
     private String foodName;
     private String diet;
-    private String intolerances;
     private String excludedIngredients;
     private String cuisine;
+    private Integer timeToPrepare;
+
 }

@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class Ingredient {
+public class ApiIngredient {
     private String name;
     private double amount;
     private String unit;
