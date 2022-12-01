@@ -21,7 +21,9 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  | Praca nad ekranem głównym aplikacji | 
+| 18.11.2022 | 2 | Praca nad ekranem głównym aplikacji | 
+| 19.11.2022 | 3 | Praca nad ekranem głównym aplikacji | 
+| 21.11.2022 | 3 | Praca nad ekranem głównym aplikacji | 
 
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin - 4)
 
@@ -34,7 +36,7 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 Kontynuacja prac nad funkcją dodawania własnego przepisu oraz dokończenie stron z wyszukiwanymi przepisami i informacjami o aplikacji
 
 ### Krakowiak Adam (szacowana liczba godzin - 12)
-- 
+- Dokończenie ekranu głównego strony internetowej z przepisami
 
 ### Czyżewski Mateusz (szacowana liczba godzin - 12)
 - Praca nad funkcją dodawania przepisu
