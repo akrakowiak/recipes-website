@@ -28,13 +28,15 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 26.11.2022 | 1h | Praca nad stroną główną | 
 | 27.11.2022 | 1h | Praca nad stroną główną | 
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin - )
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin -6 )
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  |  | 
+| 24.11.2022 | 1 | Praca nad wyglądem strony i odpowiednią strukturą graficzną |
+| 25.11.2022 | 1 | Praca nad wyglądem strony i odpowiednią strukturą graficzną | 
+| 26.11.2022 | 1 | Praca nad stroną główną | 
+| 27.11.2022 | 1 | dokonywanie poprawek i modyfikacji | 
 
-## Zadania planowane na kolejny okres
 **2022-11-23** - **2022-11-29**
 Kontynuacja prac nad funkcją dodawania przepisów, praca nad widokiem wyświetlania przepisów, widok informacji o aplikacji
 
@@ -48,5 +50,6 @@ Kontynuacja prac nad funkcją dodawania przepisów, praca nad widokiem wyświetl
 ### Karpiński Bartosz (szacowana liczba godzin - )
 - 
 
-### Komorowski Krzysztof (szacowana liczba godzin - )
-- 
+### Komorowski Krzysztof (szacowana liczba godzin - 6 )
+- Ulepszenie wyszukiwania przepisów
+- Praca nad proponowaniem przepisu po preferancjach wyszukiwania
