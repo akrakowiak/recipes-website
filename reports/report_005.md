@@ -16,14 +16,17 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  |  |
+| |  |  |
 
 
-### Krakowiak Adam (łączna liczba przepracowanych godzin - )
+### Krakowiak Adam (łączna liczba przepracowanych godzin - 4 )
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  | | 
+| 24.11.2022 | 1h | Praca nad stroną główną |
+| 25.11.2022 | 1h | Praca nad stroną główną |
+| 26.11.2022 | 1h | Praca nad stroną główną | 
+| 27.11.2022 | 1h | Praca nad stroną główną | 
 
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin - )
 
@@ -35,8 +38,8 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 **2022-11-23** - **2022-11-29**
 Kontynuacja prac nad funkcją dodawania przepisów, praca nad widokiem wyświetlania przepisów, widok informacji o aplikacji
 
-### Krakowiak Adam (szacowana liczba godzin - )
-- 
+### Krakowiak Adam (szacowana liczba godzin - 4 )
+- Ukończenie strony głównej (zarówno przed jak i po zalogowaniu się)
 
 ### Czyżewski Mateusz (szacowana liczba godzin - 8)
 - Praca nad funkcją dodawania przepisu
