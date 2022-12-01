@@ -32,7 +32,7 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 2022-10-22 | 10:00 | Dyskusja nad podziałem pracy przy tworzeniu strony i podstron w HTML i CSS |
 | 2022-10-22 | 16:00 | Tworzenie strony głównej z użyciem HTML i CSS |
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin - )
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin - 8)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
