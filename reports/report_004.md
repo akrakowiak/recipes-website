@@ -25,11 +25,13 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 19.11.2022 | 3 | Praca nad ekranem głównym aplikacji | 
 | 21.11.2022 | 3 | Praca nad ekranem głównym aplikacji | 
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin - 4)
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin - 8)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  |  | 
+| 18.11.2022 | 15.00 | Praca nad ekranem informacji |
+| 19.11.2022 | 15.00 | Praca nad ekranem głównym i podstronami aplikacji | 
+| 20.11.2022 | 15.00 | Praca nad ogólną szatą graficzną i menu | 
 
 ## Zadania planowane na kolejny okres
 **2022-11-23** - **2022-11-29**
@@ -46,4 +48,5 @@ Kontynuacja prac nad funkcją dodawania własnego przepisu oraz dokończenie str
 - 
 
 ### Komorowski Krzysztof (szacowana liczba godzin - 12)
-- 
+- Dokończenie zaczętych prac
+- Praca nad wyszukiwarką przepisów
