@@ -14,7 +14,8 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-|  |  | Praca nad ekranem informacji |
+| 19.11.2022 |4  | Praca nad ekranem informacji |
+20.11.2022 |4  | Praca nad ekranem informacji |
 
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - 8)
@@ -45,7 +46,7 @@ Kontynuacja prac nad funkcją dodawania własnego przepisu oraz dokończenie str
 - prac nad funkcją rozpoznawania jedzenia
 
 ### Karpiński Bartosz (szacowana liczba godzin - 12)
-- 
+- Dokończenie ekranu
 
 ### Komorowski Krzysztof (szacowana liczba godzin - 12)
 - Dokończenie zaczętych prac
