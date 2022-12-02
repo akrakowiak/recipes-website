@@ -12,11 +12,12 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 28.11.2022 | 1h | Dokonanie poprawek w kodzie |
 | 29.11.2022 | 1h | Dopracowanie responsywności strony głownej |
 
-### Karpiński Bartosz (łączna liczba przepracowanych godzin - 
+### Karpiński Bartosz (łączna liczba przepracowanych godzin - 4
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-| |  |  |
+| 24.11.2022|2  |Poprawa resposnywności ekranu informacji  |
+| 25.11.2022|2  |Poprawa działania ekranu infirmacji |
 
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - 4 )
