@@ -49,7 +49,7 @@ Kontynuacja prac nad funkcją dodawania przepisów, praca nad widokiem wyświetl
 - Praca nad funkcją zapisu ulubionego przepisu
 
 ### Karpiński Bartosz (szacowana liczba godzin - )
-- 
+- Poprawa działania ekranu wyszukiwania
 
 ### Komorowski Krzysztof (szacowana liczba godzin - 6 )
 - Ulepszenie wyszukiwania przepisów
