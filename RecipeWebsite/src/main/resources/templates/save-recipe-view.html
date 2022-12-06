@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <th:block
+            th:insert="fragments/application-header :: application-header"
+    ></th:block>
+    <link rel="stylesheet" th:href="@{/resources/css/search-recipes-style.css}">
+    <script th:src="@{/resources/js/save-recipe-script.js}"></script>
+    <script
+            th:src="@{/resources/js/diet-buttons-script.js}"
+            type="text/javascript"
+    ></script>
+</head>
+<body>
+<div id="header">
+    <a href="#" th:href="@{/}">
+        <button>Back</button>
+    </a>
+</div>
+<div id="container">
+    <form
+            method="post"
+            th:action="@{/recipes/save}"
+            th:object="${recipe}"
+            enctype="multipart/form-data"
+    >
+        <p class="form-header">Food name:</p>
+        <input type="text" th:field="*{foodName}">
+        <p class="errorMessage" th:if="${#fields.hasErrors('foodName')}" th:errors="*{foodName}"></p>
+        <p class="form-header">Diet:</p>
+        <span class="diet-button">
+                  <div th:each="dietLabel : ${dietsList}" th:remove="tag">
+                    <input
+                            type="radio"
+                            th:field="*{diet}"
+                            th:value="${dietLabel}"
+                            th:id="|radio-button${dietLabelStat.index + 1}|"
+                    />
+                    <label
+                            th:text="${dietLabel}"
+                            th:id="|label-button${dietLabelStat.index + 1}|"
+                    ></label>
+                  </div>
+        </span>
+        <p class="form-header">Cuisine:</p>
+        <select th:field="*{cuisine.name}">
+            <option value="">-</option>
+            <option
+                    th:each="cuisineLabel : ${cuisinesList}"
+                    th:value="${cuisineLabel}"
+                    th:text="${cuisineLabel}"
+            ></option></select>
+        <br/>
+        <p class="form-header">Time to prepare:</p>
+        <input type="number" th:field="*{timeToPrepare}">
+        <p class="errorMessage" th:if="${#fields.hasErrors('timeToPrepare')}" th:errors="*{timeToPrepare}"></p>
+        <p class="form-header">Image:</p>
+        <button id="add-recipe-image" type="button">Choose an image</button>
+        <p class="errorMessage" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></p>
+        <input type="file" th:field="*{image}">
+        <p class="form-header">Instructions:</p>
+        <textarea th:field="*{instructions}"></textarea>
+        <p class="errorMessage" th:if="${#fields.hasErrors('instructions')}" th:errors="*{instructions}"></p>
+        <p class="form-header">Summary:</p>
+        <textarea th:field="*{summary}"></textarea>
+        <p class="errorMessage" th:if="${#fields.hasErrors('summary')}" th:errors="*{summary}"></p>
+        <p class="form-header">Ingredients:</p>
+        <div class="ingredient-fields" th:each="ingredient,ingredientStat : ${recipe.ingredients}">
+            <div class="divider" th:if="${ingredientStat.index > 0}"></div>
+            <p class="form-sub-header">Name:</p>
+            <input type="text" th:field="${recipe.ingredients[__${ingredientStat.index}__].name}" /><br />
+            <p class="form-sub-header">Amount:</p>
+            <input type="number" th:field="${recipe.ingredients[__${ingredientStat.index}__].amount}" /><br />
+            <p class="form-sub-header">Unit:</p>
+            <input type="text" th:field="${recipe.ingredients[__${ingredientStat.index}__].unit}" /><br />
+        </div>
+        <div id="ingredient-buttons">
+            <button type="button" id="remove-ingredient">-</button>
+            <button type="button" id="add-ingredient">+</button>
+        </div>
+        <br>
+        <br><br>
+        <input type="submit" value="Save" /><br />
+    </form>
+</div>
+</body>
+</html>

@@ -5,4 +5,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CuisineRepository extends JpaRepository<Cuisine, Long> {
+
+    Cuisine findByName(String name);
+
 }

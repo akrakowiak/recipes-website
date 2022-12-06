@@ -1,5 +1,6 @@
-package com.recipeWebsite.RecipeWebsite.pdf;
+package com.recipeWebsite.RecipeWebsite;
 
+import com.recipeWebsite.RecipeWebsite.pdf.PDFRecipeInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -7,7 +8,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 @RequiredArgsConstructor
-public class InterceptorConfig implements WebMvcConfigurer {
+public class WebConfiguration implements WebMvcConfigurer {
 
     private final PDFRecipeInterceptor interceptor;
 
@@ -15,4 +16,5 @@ public class InterceptorConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(interceptor);
     }
+
 }
