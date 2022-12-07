@@ -13,7 +13,6 @@ public class LoginForm {
     @Email
     @NotEmpty
     private String email;
-
     @NotEmpty
     private String password;
     private boolean rememberMe;

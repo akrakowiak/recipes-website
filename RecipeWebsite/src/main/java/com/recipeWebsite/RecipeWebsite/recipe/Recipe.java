@@ -1,7 +1,7 @@
 package com.recipeWebsite.RecipeWebsite.recipe;
 
 import com.recipeWebsite.RecipeWebsite.recipe.cuisine.Cuisine;
-import com.recipeWebsite.RecipeWebsite.recipe.diet.Diet;
+import com.recipeWebsite.RecipeWebsite.user.User;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -10,7 +10,7 @@ import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
-import java.util.Set;
+import java.util.List;
 
 import static javax.persistence.CascadeType.ALL;
 import static javax.persistence.FetchType.LAZY;
@@ -38,9 +38,9 @@ public class Recipe {
     @Basic(fetch = LAZY)
     private byte[] image;
     private String imageType;
-    @ManyToMany
-    @JoinTable(name = "recipes_cuisines")
-    private Set<Cuisine> cuisine;
+    @ManyToOne
+    @JoinColumn(name = "cuisine_id")
+    private Cuisine cuisine;
     @NotEmpty
     @Column(columnDefinition = "text")
     private String instructions;
@@ -49,10 +49,14 @@ public class Recipe {
     private String summary;
     @ManyToMany(cascade = ALL)
     @JoinTable(name = "recipes_ingredients")
-    private Set<Ingredient> ingredients;
+    private List<Ingredient> ingredients;
     @CreationTimestamp
     private LocalDateTime createdOn;
     @UpdateTimestamp
     private LocalDateTime updatedOn;
+    @NotNull
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User createdBy;
 
 }

@@ -9,12 +9,15 @@ import com.recipeWebsite.RecipeWebsite.recipe.cuisine.Cuisine;
 import com.recipeWebsite.RecipeWebsite.recipe.cuisine.CuisineRepository;
 import com.recipeWebsite.RecipeWebsite.recipe.diet.Diet;
 import com.recipeWebsite.RecipeWebsite.recipe.diet.DietRepository;
+import com.recipeWebsite.RecipeWebsite.recipe.save.RecipeSaveModel;
 import com.recipeWebsite.RecipeWebsite.recipe.search.SearchRecipeForm;
 import com.recipeWebsite.RecipeWebsite.user.User;
+import com.recipeWebsite.RecipeWebsite.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import retrofit2.Call;
 import retrofit2.Response;
 
@@ -28,6 +31,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static java.util.stream.Collectors.*;
@@ -42,6 +46,7 @@ public class RecipeServiceImpl implements RecipeService {
     private final DietRepository dietRepository;
     private final RecipeApiService apiRecipeService;
     private final RecipeApiConfig apiConfig;
+    private final UserRepository userRepository;
 
     @Override
     public List<Recipe> getRecipes(SearchRecipeForm form) {
@@ -49,7 +54,7 @@ public class RecipeServiceImpl implements RecipeService {
                 .filter(filterByFoodName(form.getFoodName()))
                 .filter(filterByDiet(form.getDiet()))
                 .filter(filterByTime(form.getTimeToPrepare()))
-                .filter(filterByCuisine(form.getCuisine()))
+//                .filter(filterByCuisine(form.getCuisine()))
                 .filter(filterByIngredients(form.getExcludedIngredients()))
                 .collect(toList());
     }
@@ -81,19 +86,19 @@ public class RecipeServiceImpl implements RecipeService {
         };
     }
 
-    private Predicate<Recipe> filterByCuisine(String cuisine) {
-        return recipe -> {
-            if(cuisine.isBlank()) {
-                return true;
-            }
-            long matchedRecipes = recipe.getCuisine().stream()
-                    .filter(c -> c
-                            .getName()
-                            .equals(cuisine))
-                    .count();
-            return matchedRecipes > 0;
-        };
-    }
+//    private Predicate<Recipe> filterByCuisine(String cuisine) {
+//        return recipe -> {
+//            if(cuisine.isBlank()) {
+//                return true;
+//            }
+//            long matchedRecipes = recipe.getCuisine().stream()
+//                    .filter(c -> c
+//                            .getName()
+//                            .equals(cuisine))
+//                    .count();
+//            return matchedRecipes > 0;
+//        };
+//    }
 
     private Predicate<Recipe> filterByIngredients(String ingredients) {
         Stream<String> ingredientsToExclude = Arrays.stream(
@@ -109,9 +114,37 @@ public class RecipeServiceImpl implements RecipeService {
                 .orElseThrow(() -> new NullPointerException("Recipe with this id does not exist"));
     }
 
+    @Transactional
     @Override
-    public void saveRecipe(Recipe recipe) {
-        recipeRepository.save(recipe);
+    public void saveRecipe(RecipeSaveModel saveModel, Long userId) throws IOException {
+        List<Ingredient> ingredients = saveModel.getIngredients().stream()
+                .filter(ingredient -> ingredient.getName() != null &&
+                        ingredient.getAmount() != null &&
+                        ingredient.getUnit() != null)
+                .collect(Collectors.toList());
+
+        Cuisine cuisine = null;
+        if(saveModel.getCuisine() != null && !saveModel.getCuisine().getName().isBlank()) {
+            cuisine = cuisineRepository.findByName(saveModel.getCuisine().getName());
+        }
+
+        User currentUser = userRepository.findById(userId).orElseThrow(() ->
+                new IllegalStateException("Could not save the recipe without being authenticated"));
+
+        Recipe toSave = Recipe.builder()
+                .foodName(saveModel.getFoodName())
+                .image(saveModel.getImage().getBytes())
+                .imageType(saveModel.getImage().getContentType())
+                .vegan(saveModel.getDiet().equals("Vegan"))
+                .vegetarian(saveModel.getDiet().equals("Vegetarian"))
+                .cuisine(cuisine)
+                .summary(saveModel.getSummary())
+                .timeToPrepare(saveModel.getTimeToPrepare())
+                .instructions(saveModel.getInstructions())
+                .ingredients(ingredients)
+                .createdBy(currentUser)
+                .build();
+        recipeRepository.save(toSave);
     }
 
     @Override
@@ -186,13 +219,13 @@ public class RecipeServiceImpl implements RecipeService {
         }
 
         for (ApiRecipe apiRecipe : responseBody) {
-            Set<Ingredient> ingredients = apiRecipe.getExtendedIngredients().stream()
+            List<Ingredient> ingredients = apiRecipe.getExtendedIngredients().stream()
                     .map(apiIngredient -> Ingredient.builder()
                             .name(apiIngredient.getName())
                             .amount(apiIngredient.getAmount())
                             .unit(apiIngredient.getUnit())
                             .build())
-                    .collect(toSet());
+                    .collect(toList());
 
             byte[] recipeImage = convertNetworkImageToBytes(
                     apiRecipe.getImage(),

@@ -73,15 +73,4 @@ public class SearchRecipeController {
         return "search-recipes-result-view";
     }
 
-    @ModelAttribute("dietsList")
-    public List<String> diets() {
-        List<String> diets = dietService.getDiets();
-        diets.add(0, "All");
-        return diets;
-    }
-
-    @ModelAttribute("cuisinesList")
-    public List<String> cuisines() {
-        return cuisineService.getCuisines();
-    }
 }

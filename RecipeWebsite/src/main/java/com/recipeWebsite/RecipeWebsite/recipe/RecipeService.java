@@ -1,8 +1,10 @@
 package com.recipeWebsite.RecipeWebsite.recipe;
 
+import com.recipeWebsite.RecipeWebsite.recipe.save.RecipeSaveModel;
 import com.recipeWebsite.RecipeWebsite.recipe.search.SearchRecipeForm;
 import com.recipeWebsite.RecipeWebsite.user.User;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 
@@ -12,7 +14,7 @@ public interface RecipeService {
 
     Recipe getRecipeById(Long id);
 
-    void saveRecipe(Recipe recipe);
+    void saveRecipe(RecipeSaveModel saveModel, Long userId) throws IOException;
 
     void rateRecipe(User user, Recipe recipe);
 
