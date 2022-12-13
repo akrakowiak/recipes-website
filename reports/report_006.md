@@ -13,7 +13,8 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 ### Karpiński Bartosz (łączna liczba przepracowanych godzin - 
 
 | Data |  Czas | Opis zadnia                              |
-|------|-------|------------------------------------------|
+|04.12.2022|2h|Praca nad ekranem wyszukiwania|
+|05.12.2022|2h|Poprawa błedów przy wyświetlaniu|
 
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - )
@@ -36,8 +37,8 @@ Praca nad widokami wyszukiwania przepisów, wyświetlenia pojedyńczego przepisu
 - Dokonanie poprawek w kodzie
 - Stworzenie funkcji do wyświetlania przepisów stworzonych przez konkretnego użytkownika
 
-### Karpiński Bartosz (szacowana liczba godzin - )
--
+### Karpiński Bartosz (szacowana liczba godzin - 4)
+- Stworzenie ekranu dotyczacego opisu przygotowania potrawy
 
 ### Komorowski Krzysztof (szacowana liczba godzin - )
 -
