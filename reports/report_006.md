@@ -13,8 +13,9 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 ### Karpiński Bartosz (łączna liczba przepracowanych godzin - 
 
 | Data |  Czas | Opis zadnia |
-|04.12.2022 |2h| Praca nad ekranem wyszukiwania|
-|05.12.2022 |2h| Poprawa błedów przy wyświetlaniu|
+|------|-------|--------------------------------------------|
+| 04.12.2022 | 2h | Praca nad ekranem wyszukiwania             |
+| 05.12.2022 | 2h | Poprawa błedów przy wyświetlaniu           |
 
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - )
