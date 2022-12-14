@@ -7,7 +7,7 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
 | 09.12.2022 | 1.5h | Dokonanie poprawek w zapisywaniu przepisów |
-| 10.12.2022 | 1.5h | Dokonanie poprawek w wyszukiwaniu poprawek |
+| 10.12.2022 | 1.5h | Dokonanie poprawek w wyszukiwaniu przepisów |
 | 12.12.2022 | 1h | Praca nad funkcją oceniania przepisów |
 
 
@@ -31,7 +31,7 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 
 
 **2022-12-14** - **2022-12-20**
-Kontynuacja prac nad funkcją dodawania przepisów, praca nad widokiem wyświetlania przepisów, widok informacji o aplikacji
+Praca nad funkcją ocenania przepisów przez użytkowników oraz stworzenie widoków wyświetlanych po wyszukaniu przepisów
 
 ### Krakowiak Adam (szacowana liczba godzin -)
 - 
