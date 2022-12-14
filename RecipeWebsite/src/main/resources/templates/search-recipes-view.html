@@ -26,7 +26,7 @@
         method="post"
         action="#"
         th:action="@{/recipes/search}"
-        th:object="${searchRecipeForm}"
+        th:object="${recipeSearchDto}"
       >
         <p class="form-header">Food name:</p>
         <input type="text" th:field="*{foodName}" /><br />

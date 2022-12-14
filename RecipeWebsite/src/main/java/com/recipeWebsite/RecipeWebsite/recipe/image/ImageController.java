@@ -9,7 +9,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import static org.springframework.http.HttpHeaders.LOCATION;
+import static org.springframework.http.HttpStatus.PERMANENT_REDIRECT;
 import static org.springframework.http.MediaType.*;
+import static org.springframework.web.servlet.support.ServletUriComponentsBuilder.fromCurrentContextPath;
 
 @Controller
 @RequestMapping("/recipes/image")
@@ -23,10 +26,17 @@ public class ImageController {
         Recipe recipe = recipeService.getRecipeById(id);
         byte[] image = recipe.getImage();
         if (image == null || image.length == 0) {
-            return ResponseEntity.notFound().build();
+            String redirectionURL = fromCurrentContextPath().build().toUriString()
+                    + "/resources/assets/images/empty-image.png";
+            return ResponseEntity
+                    .status(PERMANENT_REDIRECT)
+                    .header(LOCATION, redirectionURL)
+                    .build();
         }
+        String imageType = recipe.getImageType();
         return ResponseEntity.ok()
-                .contentType(valueOf(recipe.getImageType().equals("png") ?
+                .contentType(valueOf(
+                        imageType.equalsIgnoreCase("png") ?
                         IMAGE_PNG_VALUE :
                         IMAGE_JPEG_VALUE))
                 .body(image);

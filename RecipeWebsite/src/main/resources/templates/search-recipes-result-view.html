@@ -1,24 +1,41 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/search-recipes-result-style.css}">
+    <th:block th:insert="~{fragments/application-header :: application-header}"></th:block>
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
 <body>
-<p th:unless="${searchingResult}">There's no any result</p>
+<div th:replace="~{fragments/secondary-header :: secondary-header('/recipes/search')}"></div>
 <div id="container" th:if="${searchingResult}">
-    <div th:each="recipe : ${searchingResult}" th:remove="tag">
+    <h2>Result of searching recipes:</h2>
+    <p id="results-count" th:text="|Results: ${#lists.size(searchingResult)}|"></p>
+    <div id="divider"></div>
+    <p th:unless="${searchingResult}">There's no any result</p>
+    <div th:each="recipe : ${searchingResult}" >
         <a href="#" th:href="@{/recipes/search/result/{recipeId}(recipeId = ${recipe.id})}">
-            <div>
-                <img th:src="@{/recipes/image/{id}(id = ${recipe.id})}" alt="food-image" style="width: 400px; height: 300px;">
-                <p>
-                    <b>Title:</b>
-                    <span th:text="${recipe.foodName}"></span>
-                </p>
-                <p>
-                    <b>Time to prepare:</b>
-                    <span th:text="|${recipe.timeToPrepare} min|"></span>
-                </p>
+            <div class="recipe">
+                <div class="food-image" th:style="|background-image: url(@{/recipes/image/{id}(id = ${recipe.id})})|">
+                    <img alt="bookmark icon" th:src="@{/resources/assets/images/bookmark-filled-icon.png}" class="bookmark-icon">
+                </div>
+                <div class="food-title">
+                    <div class="food-title-button" th:text="${recipe.foodName}"></div>
+                </div>
+                <div class="food-bottom-content">
+                    <div class="time">
+                        <img alt="clock icon" th:src="@{/resources/assets/images/clock-icon.png}">
+                        <p th:text="|Time to prepare: ${recipe.timeToPrepare} min|"></p>
+                    </div>
+                    <div class="stars">
+                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+                    </div>
+                </div>
             </div>
         </a>
     </a>

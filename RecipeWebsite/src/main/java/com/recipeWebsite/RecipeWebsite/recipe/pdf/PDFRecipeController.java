@@ -1,4 +1,4 @@
-package com.recipeWebsite.RecipeWebsite.pdf;
+package com.recipeWebsite.RecipeWebsite.recipe.pdf;
 
 import com.lowagie.text.DocumentException;
 import com.recipeWebsite.RecipeWebsite.recipe.Recipe;

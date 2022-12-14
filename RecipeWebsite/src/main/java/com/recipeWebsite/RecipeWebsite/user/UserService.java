@@ -8,12 +8,17 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class CustomUserDetailsService implements UserDetailsService {
+public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
+
+    public UserDetails loadUserById(Long id) throws UsernameNotFoundException {
+        return userRepository.findById(id).orElseThrow(() ->
+                new UsernameNotFoundException("User with this id does not exist"));
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return userRepository.findByEmail(username).orElseThrow(
-                () -> new UsernameNotFoundException("User with this email does not exist"));
+        return userRepository.findByEmail(username).orElseThrow(() ->
+                new UsernameNotFoundException("User with this email does not exist"));
     }
 }

@@ -1,6 +1,8 @@
 package com.recipeWebsite.RecipeWebsite.recipe;
 
 import com.recipeWebsite.RecipeWebsite.recipe.cuisine.Cuisine;
+import com.recipeWebsite.RecipeWebsite.recipe.ingredient.Ingredient;
+import com.recipeWebsite.RecipeWebsite.recipe.rating.Rating;
 import com.recipeWebsite.RecipeWebsite.user.User;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -50,11 +52,13 @@ public class Recipe {
     @ManyToMany(cascade = ALL)
     @JoinTable(name = "recipes_ingredients")
     private List<Ingredient> ingredients;
+    @OneToMany
+    private List<Rating> ratings;
     @CreationTimestamp
     private LocalDateTime createdOn;
     @UpdateTimestamp
     private LocalDateTime updatedOn;
-    @NotNull
+//    @NotNull
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User createdBy;

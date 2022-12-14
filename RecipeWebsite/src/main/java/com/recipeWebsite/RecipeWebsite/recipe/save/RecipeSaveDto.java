@@ -1,7 +1,6 @@
 package com.recipeWebsite.RecipeWebsite.recipe.save;
 
-import com.recipeWebsite.RecipeWebsite.recipe.Ingredient;
-import com.recipeWebsite.RecipeWebsite.recipe.cuisine.Cuisine;
+import com.recipeWebsite.RecipeWebsite.recipe.ingredient.IngredientSaveDto;
 import com.recipeWebsite.RecipeWebsite.recipe.save.validation.ImageType;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,7 +16,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class RecipeSaveModel {
+public class RecipeSaveDto {
 
     private static final int MAX_INGREDIENTS_PER_RECIPE = 15;
 
@@ -30,11 +29,11 @@ public class RecipeSaveModel {
             availableTypes = {"png", "jpeg", "jpg"})
     private MultipartFile image;
     private String diet;
-    private Cuisine cuisine;
+    private String cuisine;
     @NotEmpty(message = "{form.recipe.save.instructions.not-empty}")
     private String instructions;
     @NotEmpty(message = "{form.recipe.save.summary.not-empty}")
     private String summary;
-    private List<Ingredient> ingredients = Arrays.asList(new Ingredient[MAX_INGREDIENTS_PER_RECIPE]);
+    private List<IngredientSaveDto> ingredients = Arrays.asList(new IngredientSaveDto[MAX_INGREDIENTS_PER_RECIPE]);
 
 }

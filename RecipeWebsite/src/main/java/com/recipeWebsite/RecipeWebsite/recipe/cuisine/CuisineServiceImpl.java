@@ -4,8 +4,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -13,12 +11,23 @@ public class CuisineServiceImpl implements CuisineService {
 
     private final CuisineRepository repository;
 
+
     @Override
-    public List<String> getCuisines() {
-        return repository.findAll()
-                .stream()
-                .map(Cuisine::getName)
-                .collect(Collectors.toList());
+    public List<Cuisine> getCuisines() {
+        return repository.findAll();
+    }
+
+    @Override
+    public Cuisine getCuisine(String name) {
+        if(name == null || name.isBlank()) {
+            return null;
+        }
+        return repository.findByName(name);
+    }
+
+    @Override
+    public void saveAll(Iterable<Cuisine> cuisines) {
+        repository.saveAll(cuisines);
     }
 
 }

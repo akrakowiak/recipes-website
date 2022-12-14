@@ -3,12 +3,8 @@ package com.recipeWebsite.RecipeWebsite.recipe.search;
 import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
 import com.recipeWebsite.RecipeWebsite.recipe.RecipeService;
 import com.recipeWebsite.RecipeWebsite.recipe.cuisine.CuisineService;
-import com.recipeWebsite.RecipeWebsite.recipe.diet.DietRepository;
-import com.recipeWebsite.RecipeWebsite.recipe.diet.DietService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -17,9 +13,6 @@ import org.springframework.web.bind.support.SessionStatus;
 
 import javax.validation.Valid;
 import java.io.IOException;
-import java.util.List;
-
-import static org.springframework.http.MediaType.*;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -29,27 +22,26 @@ import static org.springframework.http.MediaType.*;
 public class SearchRecipeController {
 
     private final RecipeService recipeService;
-    private final DietService dietService;
     private final CuisineService cuisineService;
 
     @GetMapping
     public String getSearchRecipesView(
-            @ModelAttribute SearchRecipeForm searchRecipeForm, SessionStatus sessionStatus) {
+            @ModelAttribute RecipeSearchDto searchRecipeForm, SessionStatus sessionStatus) {
         sessionStatus.setComplete();
         return "search-recipes-view";
     }
 
     @PostMapping
     public String searchRecipes(
-            @Valid @ModelAttribute SearchRecipeForm form,
+            @Valid @ModelAttribute RecipeSearchDto RecipeSearchDto,
             BindingResult bindingResult, Model model) throws IOException {
 
-        log.info("Searching recipe by {}", form);
+        log.info("Searching recipe by {}", RecipeSearchDto);
         if (bindingResult.hasErrors()) {
             return "search-recipes-view";
         }
 
-        model.addAttribute("searchingResult", recipeService.getRecipes(form));
+        model.addAttribute("searchingResult", recipeService.getRecipes(RecipeSearchDto));
         return "redirect:/recipes/search/result";
     }
 

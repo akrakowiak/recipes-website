@@ -1,6 +1,6 @@
 package com.recipeWebsite.RecipeWebsite;
 
-import com.recipeWebsite.RecipeWebsite.pdf.PDFRecipeInterceptor;
+import com.recipeWebsite.RecipeWebsite.recipe.pdf.PDFRecipeInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;

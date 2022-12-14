@@ -4,6 +4,10 @@ import java.util.List;
 
 public interface CuisineService {
 
-    List<String> getCuisines();
+    List<Cuisine> getCuisines();
+
+    Cuisine getCuisine(String name);
+
+    void saveAll(Iterable<Cuisine> cuisines);
 
 }

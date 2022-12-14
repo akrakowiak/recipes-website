@@ -22,19 +22,19 @@ public class SaveRecipeController {
     private final RecipeService recipeService;
 
     @GetMapping
-    public String getSaveRecipeView(@ModelAttribute("recipe") RecipeSaveModel saveModel) {
+    public String getSaveRecipeView(@ModelAttribute("recipe") RecipeSaveDto recipeSaveDto) {
         return "save-recipe-view";
     }
 
     @PostMapping
     public String saveRecipe(
             @AuthenticationPrincipal User currentUser,
-            @Valid @ModelAttribute("recipe") RecipeSaveModel saveModel,
+            @Valid @ModelAttribute("recipe") RecipeSaveDto recipeSaveDto,
             BindingResult bindingResult) throws IOException {
         if(bindingResult.hasErrors()) {
             return "save-recipe-view";
         }
-        recipeService.saveRecipe(saveModel, currentUser.getId());
+        recipeService.saveRecipe(recipeSaveDto, currentUser.getId());
         return "redirect:/";
     }
 

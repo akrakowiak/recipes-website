@@ -1,4 +1,4 @@
-package com.recipeWebsite.RecipeWebsite.pdf;
+package com.recipeWebsite.RecipeWebsite.recipe.pdf;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

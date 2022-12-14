@@ -4,14 +4,11 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.validation.constraints.NotEmpty;
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class SearchRecipeForm {
+public class RecipeSearchDto {
 
-    @NotEmpty(message = "{search-recipes.empty-food-name}")
     private String foodName;
     private String diet;
     private String excludedIngredients;

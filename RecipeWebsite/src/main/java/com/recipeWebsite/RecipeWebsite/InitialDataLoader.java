@@ -41,13 +41,30 @@ public class InitialDataLoader {
             "caribbean",
             "latin american");
 
-    private static final Set<String> DIETS = Set.of(
-            "Vegan",
-            "Vegetarian");
+    private static final Set<String> UNITS = Set.of(
+            "drop",
+            "smidgen",
+            "pinch",
+            "dash",
+            "fluid dram",
+            "tablespoon",
+            "gill",
+            "cup",
+            "pint",
+            "quart",
+            "gallon",
+            "piece",
+            "slice",
+            "fruit",
+            "g",
+            "ml",
+            "oz",
+            "serving"
+    );
 
     private static final Set<String> RECIPES_TO_RETRIEVE = Set.of(
             "pizza"
-//            "burger"
+//            "burger",
 //            "sushi",
 //            "kebab",
 //            "pasta",
@@ -60,9 +77,8 @@ public class InitialDataLoader {
     public void loadDataIntoDatabase() {
         recipeService.loadInitialData(
                 CUISINES,
-                DIETS,
-//                RECIPES_TO_RETRIEVE,
-                Set.of(),
+                RECIPES_TO_RETRIEVE,
+                UNITS,
                 RECIPES_NUMBER);
     }
 }

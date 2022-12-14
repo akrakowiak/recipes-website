@@ -7,6 +7,7 @@
             th:insert="fragments/application-header :: application-header"
     ></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/search-recipes-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
     <script th:src="@{/resources/js/save-recipe-script.js}"></script>
     <script
             th:src="@{/resources/js/diet-buttons-script.js}"
@@ -14,11 +15,7 @@
     ></script>
 </head>
 <body>
-<div id="header">
-    <a href="#" th:href="@{/}">
-        <button>Back</button>
-    </a>
-</div>
+<div th:replace="~{fragments/secondary-header :: secondary-header('/')}"></div>
 <div id="container">
     <form
             method="post"
@@ -45,7 +42,7 @@
                   </div>
         </span>
         <p class="form-header">Cuisine:</p>
-        <select th:field="*{cuisine.name}">
+        <select th:field="*{cuisine}">
             <option value="">-</option>
             <option
                     th:each="cuisineLabel : ${cuisinesList}"
@@ -72,9 +69,12 @@
             <p class="form-sub-header">Name:</p>
             <input type="text" th:field="${recipe.ingredients[__${ingredientStat.index}__].name}" /><br />
             <p class="form-sub-header">Amount:</p>
-            <input type="number" th:field="${recipe.ingredients[__${ingredientStat.index}__].amount}" /><br />
+            <input type="number" step="0.01" th:field="${recipe.ingredients[__${ingredientStat.index}__].amount}" /><br />
             <p class="form-sub-header">Unit:</p>
-            <input type="text" th:field="${recipe.ingredients[__${ingredientStat.index}__].unit}" /><br />
+            <select th:field="${recipe.ingredients[__${ingredientStat.index}__].unit}">
+                <option value="-">-</option>
+                <option th:each="unitLabel : ${unitsList}" th:text="${unitLabel}" th:value="${unitLabel}"></option>
+            </select>
         </div>
         <div id="ingredient-buttons">
             <button type="button" id="remove-ingredient">-</button>

@@ -31,8 +31,11 @@
       <br /><br />
       <li
         th:each="ingredient : *{ingredients}"
-        th:text="|${ingredient.name} - ${ingredient.amount} ${ingredient.unit}|"
+        th:text="|${ingredient.name} - ${ingredient.amount} ${ingredient.unit.name}|"
       ></li>
+      <p th:if="*{cuisine}" th:text="*{cuisine.name}"></p>
+      <p th:text="|Vegan: *{vegan}|"></p>
+      <p th:text="|Vegetarian: *{vegetarian}|"></p>
     </div>
     <p>
       <a
