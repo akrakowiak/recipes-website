@@ -11,10 +11,14 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 12.12.2022 | 1h | Praca nad funkcją oceniania przepisów |
 
 
-### Karpiński Bartosz (łączna liczba przepracowanych godzin -)
+### Karpiński Bartosz (łączna liczba przepracowanych godzin -4)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
+| 08.12.2022 | 1.h | Tworzene ekranu treści przepisu |
+| 09.12.2022 | 1.h | Tworzene ekranu treści przepisu |
+| 10.12.2022 | 1.h | Tworzene ekranu treści przepisu |
+| 11.12.2022 | 1.h | Sprawdzanie poprawności działania i dokonywanie popraw |
 
 
 
@@ -40,8 +44,8 @@ Praca nad funkcją ocenania przepisów przez użytkowników oraz stworzenie wido
 - Praca nad funkcją dodawania oceny przepisu
 - Praca nad funckją wyświetlania przepisów stworzonych przez użytkownika
 
-### Karpiński Bartosz (szacowana liczba godzin -)
--
+### Karpiński Bartosz (szacowana liczba godzin -4)
+-Praca nad kolejnym ekranem
 
 ### Komorowski Krzysztof (szacowana liczba godzin -)
 - 
