@@ -1,5 +1,6 @@
 package com.recipeWebsite.RecipeWebsite.recipe.search;
 
+import com.recipeWebsite.RecipeWebsite.recipe.RecipeController;
 import com.recipeWebsite.RecipeWebsite.recipe.cuisine.Cuisine;
 import com.recipeWebsite.RecipeWebsite.recipe.cuisine.CuisineService;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +12,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@ControllerAdvice(assignableTypes = SearchRecipeController.class)
+@ControllerAdvice(assignableTypes = RecipeController.class)
 @RequiredArgsConstructor
 public class SearchRecipeControllerAdvice {
 

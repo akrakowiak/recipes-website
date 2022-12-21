@@ -1,21 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-    <th:block
-            th:insert="fragments/application-header :: application-header"
-    ></th:block>
-    <meta charset="UTF-8">
+    <th:block th:insert="~{fragments/app-properties :: app-properties}"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/home-view-style.css}">
     <link rel="stylesheet" th:href="@{/resources/css/logo-style.css}">
-    <title>Title</title>
 </head>
 <body>
 <div id="header">
     <div th:replace="~{fragments/logo :: logo}"></div>
     <div id="header-center-options">
-        <a href="#" th:href="@{/recipes/user}" sec:authorize="hasRole('ROLE_USER')">Your recipes</a>
-        <a href="#" th:href="@{/recipes/random}">Random recipe</a>
-        <a href="#" th:href="@{/about}">About application</a>
+        <a th:href="@{/recipes/user}" sec:authorize="hasRole('ROLE_USER')">Your recipes</a>
+        <a th:href="@{/recipes/random}">Random recipe</a>
+        <a th:href="@{/about}">About application</a>
     </div>
     <div id="header-right-options">
         <div id="search-recipe-icon">
@@ -36,9 +34,18 @@
 </div>
 <div id="container">
     <div id="container-left-side">
-        <h1>Lorem ipsum dolor</h1>
+        <h1>Find your perfect recipe</h1>
         <h3>
-            There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable.
+            On our website, you'll find various types of dishes to prepare.
+            Our application enables people to find their favorite meals
+            and discover other ones with the opportunity to search by their own diet, for instance: vegan or vegetarian.
+            You can also save your own recipes to share them with other people.
+            There are many other functionalities, such as the opportunity to
+            download files with a particular meal or bookmark it then you'll not have to look for them again.
+            We're focused on gathering together with great food.
+            The website has been made as a project for the computer science degree,
+            but anyone can use it on their own to look for,
+            and save recipes or just use its other functionalities.
         </h3>
     </div>
     <div id="container-right-side">

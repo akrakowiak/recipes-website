@@ -12,13 +12,13 @@ public interface RecipeService {
 
     List<Recipe> getRecipes(RecipeSearchDto form);
 
-    Recipe getRecipeById(Long id);
+    RecipeReadDto getRecipeById(Long id);
 
     void saveRecipe(RecipeSaveDto saveModel, Long userId) throws IOException;
 
-    void rateRecipe(User user, Recipe recipe);
+    void rateRecipe(User user, Long recipeId);
 
-    List<Recipe> getRecipesCreatedByUser(Long userId);
+    List<RecipeReadDto> getRecipesCreatedByUser(Long userId);
 
     void loadInitialData(Set<String> cuisines, Set<String> recipes, Set<String> units, Integer recipesNumber);
 

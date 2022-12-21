@@ -10,7 +10,7 @@ import java.util.List;
 @Getter
 public class RecipeReadDto {
 
-    public Long id;
+    private Long id;
     private String foodName;
     private Integer timeToPrepare;
     private boolean vegan;

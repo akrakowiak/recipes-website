@@ -1,19 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head th:fragment="application-header">
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
-    />
-    <title>Recipe website</title>
-    <link rel="icon" type="image/png" th:href="@{/resources/assets/images/hamburger-favicon.png}" />
-    <style th:fragment="fonts-style">
+<head>
+    <style th:fragment="fonts">
       @font-face {
         font-family: Sansation;
         font-weight: 400;
         src: url("[(@{/resources/assets/fonts/sansation/Sansation_Regular.ttf})]");
       }
+
+      @font-face {
+        font-family: Sansation;
+        font-weight: 700;
+        src: url("[(@{/resources/assets/fonts/sansation/Sansation_Bold.ttf})]");
+      }
+
 
       @font-face {
         font-family: Sansation;
@@ -35,7 +35,6 @@
       button {
         font-family: inherit;
       }
-
     </style>
-  </head>
+</head>
 </html>

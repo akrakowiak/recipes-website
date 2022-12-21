@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
-    <th:block
-            th:insert="fragments/application-header :: application-header"
-    ></th:block>
+    <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/search-recipes-style.css}">
     <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
     <script th:src="@{/resources/js/save-recipe-script.js}"></script>
@@ -15,7 +13,7 @@
     ></script>
 </head>
 <body>
-<div th:replace="~{fragments/secondary-header :: secondary-header('/')}"></div>
+<div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/', showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
 <div id="container">
     <form
             method="post"

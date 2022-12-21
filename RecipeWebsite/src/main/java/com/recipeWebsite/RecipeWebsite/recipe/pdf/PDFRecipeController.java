@@ -2,6 +2,7 @@ package com.recipeWebsite.RecipeWebsite.recipe.pdf;
 
 import com.lowagie.text.DocumentException;
 import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
+import com.recipeWebsite.RecipeWebsite.recipe.RecipeReadDto;
 import com.recipeWebsite.RecipeWebsite.recipe.RecipeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.InputStreamResource;
@@ -26,7 +27,7 @@ public class PDFRecipeController {
     @GetMapping("/recipes/download/{id}")
     public ResponseEntity<InputStreamResource> downloadPdfFileWithRecipe(@PathVariable long id)
             throws IOException, DocumentException {
-        Recipe recipe = recipeService.getRecipeById(id);
+        RecipeReadDto recipe = recipeService.getRecipeById(id);
         File generatedPDF = pdfRecipeGenerator.generateFile(recipe);
         InputStreamResource inputResource = new InputStreamResource(
                 new FileInputStream(generatedPDF));

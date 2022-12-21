@@ -20,7 +20,7 @@ public class RegisterController {
 
     @GetMapping
     public String getRegisterForm(@ModelAttribute("form") RegisterForm form) {
-        return "register-view";
+        return "register";
     }
 
     @PostMapping

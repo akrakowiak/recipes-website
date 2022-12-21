@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Recipe</title>
+    <th:block th:insert="~{fragments/app-properties :: app-properties}"></th:block>
+    <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/recipe-detail.css}">
+    <script th:src="@{/resources/js/recipe-detail-script.js}"></script>
+  </head>
+  <body>
+  <div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/recipes/search/result', showDownloadButton = true, downloadRecipeUrl = @{/recipes/download/{id}(id = ${recipe.id})})}"></div>
+    <div id="container" th:object="${recipe}">
+      <div id="navbar-button-section">
+        <button class="navbar-button selected-navbar-button" id="btn-1">Recipe information</button>
+        <button class="navbar-button" id="btn-2">Ingredients</button>
+        <button class="navbar-button" id="btn-3">How to prepare</button>
+      </div>
+      <div id="center-content-section">
+        <div id="left-content-section">
+          <div id="recipe-information">
+            <div class="stars">
+              <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+              <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+              <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+              <img alt="star icon" th:src="@{/resources/assets/images/star-outline-icon.png}">
+              <img alt="star icon" th:src="@{/resources/assets/images/star-outline-icon.png}">
+            </div>
+            <h2 class="recipe-title" th:text="*{foodName}"></h2>
+            <p class="recipe-description" th:text="*{summary}"></p>
+            <div id="buttons">
+              <a th:href="@{/recipes/image/{recipeId}(recipeId = ${recipe.id})}">
+                <button class="bottom-buttons">
+                  <img alt="PDF file icon" th:src="@{/resources/assets/images/pdf-icon.png}">
+                  <span>Show images</span>
+                </button>
+              </a>
+              <a th:href="@{/recipes/rate/{id}(id = ${recipe.id})}">
+                <button class="bottom-buttons">
+                  <img alt="PDF file icon" th:src="@{/resources/assets/images/star-outline-icon.png}">
+                  <span>Rate recipe</span>
+                </button>
+              </a>
+            </div>
+          </div>
+          <div id="ingredients">
+            <div class="ingredient-panel" th:each="ingredient : ${recipe.ingredients}">
+                <div class="ingredient-left-panel"></div>
+                <div class="ingredient-right-panel">
+                  <p class="ingredient-title" th:text="${ingredient.name}"></p>
+                  <p class="ingredient-subtitle" th:text="|Amount: ${ingredient.amount}|"></p>
+                  <p class="ingredient-subtitle" th:text="|Unit: ${ingredient.unit}|"></p>
+                </div>
+            </div>
+          </div>
+          <div id="how-to-prepare">
+            <h2 class="recipe-title">Instructions:</h2>
+            <p class="recipe-description" th:text="*{instructions}"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-<div id="header" th:fragment="secondary-header(backUrl)">
-  <a href="#" th:href="@{${backUrl}}">
-    <button>Back</button>
+<div id="header" th:fragment="secondary-header(backUrl, showDownloadButton, downloadRecipeUrl)">
+  <a th:href="@{${backUrl}}">
+    <button id="back-button">Back</button>
+  </a>
+  <a th:href="@{${downloadRecipeUrl}}">
+    <button id="download-recipe-button" th:if="${showDownloadButton}">
+      <div id="download-icon"></div>
+      <span>Download</span>
+    </button>
   </a>
 </div>
 </body>

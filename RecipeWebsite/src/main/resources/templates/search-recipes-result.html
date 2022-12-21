@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
     <link rel="stylesheet" th:href="@{/resources/css/search-recipes-result-style.css}">
-    <th:block th:insert="~{fragments/application-header :: application-header}"></th:block>
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
 <body>
-<div th:replace="~{fragments/secondary-header :: secondary-header('/recipes/search')}"></div>
+<div th:replace="fragments/secondary-header :: secondary-header(backUrl = '/recipes/search', showDownloadButton = false, downloadRecipeUrl = '#')"></div>
 <div id="container" th:if="${searchingResult}">
     <h2>Result of searching recipes:</h2>
     <p id="results-count" th:text="|Results: ${#lists.size(searchingResult)}|"></p>

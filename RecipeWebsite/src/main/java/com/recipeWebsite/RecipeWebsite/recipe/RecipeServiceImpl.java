@@ -32,6 +32,7 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 import static com.recipeWebsite.RecipeWebsite.utils.ImageUtils.convertNetworkImageToBytes;
+import static java.lang.String.format;
 import static java.util.stream.Collectors.*;
 
 @Slf4j
@@ -120,34 +121,40 @@ public class RecipeServiceImpl implements RecipeService {
     }
 
     @Override
-    public Recipe getRecipeById(Long id) {
-        return recipeRepository.findById(id).orElseThrow(() ->
-                new NullPointerException("Recipe with this id does not exist"));
+    public RecipeReadDto getRecipeById(Long id) {
+        log.info("Get recipe by id: {}", id);
+        Recipe recipe = recipeRepository.findById(id).orElseThrow(() ->
+                new NullPointerException(format("Recipe with id does not exist: %s", id)));
+        return recipeMapper.mapToDto(recipe);
     }
 
     @Transactional
     @Override
     public void saveRecipe(RecipeSaveDto recipeSaveDto, Long userId) throws IOException {
+        log.info("Save recipe: {}", recipeSaveDto);
         Recipe toSave = recipeMapper.mapToRecipe(recipeSaveDto, userId);
         recipeRepository.save(toSave);
     }
 
     @Override
-    public void rateRecipe(User user, Recipe recipe) {
-
+    public void rateRecipe(User user, Long recipeId) {
+        log.info("Rate recipe by user: user {}, recipe {}", user.getId(), recipeId);
     }
 
     @Override
-    public List<Recipe> getRecipesCreatedByUser(Long userId) {
-        return recipeRepository.findRecipesCreatedByUser(userId);
+    public List<RecipeReadDto> getRecipesCreatedByUser(Long userId) {
+        log.info("Get recipes created by user: userId {}", userId);
+        List<Recipe> recipes = recipeRepository.findRecipesCreatedByUser(userId);
+        return recipes.stream()
+                .map(recipeMapper::mapToDto)
+                .collect(toList());
     }
 
     @Async
     @Override
     public void loadInitialData(Set<String> cuisines,
                                 Set<String> recipes, Set<String> units, Integer recipesNumber) {
-
-        log.info("Loading initial recipes into the database...");
+        log.info("Loading initial recipes into the database");
         cuisineService.saveAll(cuisines.stream()
                 .map(Cuisine::new)
                 .collect(toSet()));
@@ -211,7 +218,6 @@ public class RecipeServiceImpl implements RecipeService {
         }
 
         List<Unit> availableUnits = unitService.getUnits();
-
         for (ApiRecipe apiRecipe : responseBody) {
             List<Ingredient> ingredients = apiRecipe.getExtendedIngredients().stream()
                     .map(apiIngredient -> {
@@ -227,11 +233,16 @@ public class RecipeServiceImpl implements RecipeService {
                     apiRecipe.getImage(),
                     apiRecipe.getImageType());
 
+            String summary = apiRecipe
+                    .getSummary()
+                    .replaceAll("<[^>]*>", "");
+            String instructions = apiRecipe.getInstructions()
+                    .replaceAll("<[^>]*>", "");
             Recipe newRecipe = Recipe.builder()
                     .foodName(apiRecipe.getTitle())
                     .timeToPrepare(apiRecipe.getReadyInMinutes())
-                    .instructions(apiRecipe.getInstructions())
-                    .summary(apiRecipe.getSummary())
+                    .instructions(instructions)
+                    .summary(summary)
                     .ingredients(ingredients)
                     .image(recipeImage)
                     .imageType(apiRecipe.getImageType())

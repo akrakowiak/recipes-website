@@ -2,9 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
-    <th:block
-      th:insert="fragments/application-header :: application-header"
-    ></th:block>
+    <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
     <link
       rel="stylesheet"
       th:href="@{/resources/css/search-recipes-style.css}"
@@ -16,11 +14,7 @@
     <title>Title</title>
   </head>
   <body>
-    <div id="header">
-      <a href="#" th:href="@{/}">
-        <button>Back</button>
-      </a>
-    </div>
+    <div th:replace="fragments/secondary-header :: secondary-header(backUrl = '/', showDownloadButton = false, downloadRecipeUrl = '#')"></div>
     <div id="container">
       <form
         method="post"

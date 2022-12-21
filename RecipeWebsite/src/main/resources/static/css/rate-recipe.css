@@ -1,0 +1,56 @@
+body {
+  padding: 0;
+  margin: 0;
+  font-family: Sansation, Lato;
+  background: url("http://localhost:5000/resources/assets/images/background3.png")
+    no-repeat center center fixed;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+  height: 100vh;
+}
+
+#container {
+    width: 100%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.star {
+    width: 40px;
+    height: 40px;
+    margin: 0 3px;
+}
+
+.star:hover {
+    cursor: pointer;
+}
+
+#submit-button {
+    background-color: #fff;
+    color: #4a9441;
+    height: 40px;
+    font-size: 18px;
+    padding: 5px 50px;
+    border: 4px solid #4a9441;
+    border-radius: 5px;
+    filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.25));
+    transition: all 0.2s;
+    font-weight: 400;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#submit-button:hover {
+    background-color: #4a9441;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}

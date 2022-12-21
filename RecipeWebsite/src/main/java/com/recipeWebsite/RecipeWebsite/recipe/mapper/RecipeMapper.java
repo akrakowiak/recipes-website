@@ -59,7 +59,7 @@ public class RecipeMapper {
                 .instructions(recipeSaveDto.getInstructions())
                 .summary(recipeSaveDto.getSummary())
                 .ingredients(foodIngredients)
-                .ratings(List.of())
+//                .ratings(List.of())
                 .createdBy(currentUser)
                 .build();
     }
@@ -68,22 +68,25 @@ public class RecipeMapper {
         List<IngredientReadDto> ingredientReadDtoList = recipe.getIngredients().stream()
                 .map(ingredientMapper::mapToDto)
                 .collect(Collectors.toList());
-        Double recipeRating = recipe.getRatings().stream()
-                .mapToDouble(Rating::getValue)
-                .average()
-                .orElse(0);
+//        Double recipeRating = recipe.getRatings().stream()
+//                .mapToDouble(Rating::getValue)
+//                .average()
+//                .orElse(0);
+
+        String summary = recipe.getSummary().replaceAll("<[^>]*>", "");
         return RecipeReadDto.builder()
+                .id(recipe.getId())
                 .foodName(recipe.getFoodName())
                 .timeToPrepare(recipe.getTimeToPrepare())
                 .image(recipe.getImage())
                 .imageType(recipe.getImageType())
                 .vegan(recipe.isVegan())
                 .vegetarian(recipe.isVegetarian())
-                .cuisine(recipe.getCuisine().getName())
+//                .cuisine(recipe.getCuisine().getName())
                 .ingredients(ingredientReadDtoList)
-                .summary(recipe.getSummary())
+                .summary(summary)
                 .instructions(recipe.getInstructions())
-                .ratings(recipeRating)
+//                .ratings(0)
                 .build();
     }
 }

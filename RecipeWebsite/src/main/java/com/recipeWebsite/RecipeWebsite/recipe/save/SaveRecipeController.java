@@ -23,7 +23,7 @@ public class SaveRecipeController {
 
     @GetMapping
     public String getSaveRecipeView(@ModelAttribute("recipe") RecipeSaveDto recipeSaveDto) {
-        return "save-recipe-view";
+        return "save-recipe";
     }
 
     @PostMapping
@@ -32,7 +32,7 @@ public class SaveRecipeController {
             @Valid @ModelAttribute("recipe") RecipeSaveDto recipeSaveDto,
             BindingResult bindingResult) throws IOException {
         if(bindingResult.hasErrors()) {
-            return "save-recipe-view";
+            return "save-recipe";
         }
         recipeService.saveRecipe(recipeSaveDto, currentUser.getId());
         return "redirect:/";

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Recipe Website</title>
+    <th:block th:insert="~{fragments/app-properties :: app-properties}"></th:block>
+    <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/rate-recipe.css}">
+    <script th:src="@{/resources/js/rate-recipe.js}"></script>
+</head>
+<body>
+<div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/recipes/search/result', showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
+<div id="container">
+    <div id="stars">
+        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
+        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
+        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
+        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
+        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
+    </div>
+    <input type="submit" value="Rate" id="submit-button">
+</div>
+</body>
+</html>

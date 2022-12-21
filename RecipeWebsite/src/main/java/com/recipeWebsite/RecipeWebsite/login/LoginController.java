@@ -8,6 +8,6 @@ public class LoginController {
 
     @GetMapping("/login")
     public String getLoginForm() {
-        return "login-view";
+        return "login";
     }
 }

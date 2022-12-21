@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
-    <th:block
-      th:insert="fragments/application-header :: application-header"
-    ></th:block>
+    <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/login-view-style.css}" />
     <script th:src="@{/resources/js/form-validation-script.js}"></script>
   </head>

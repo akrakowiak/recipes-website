@@ -12,6 +12,6 @@ public class HomeController {
 
     @GetMapping
     public String getHomeView(Principal principal) {
-        return "home-view";
+        return "home";
     }
 }
