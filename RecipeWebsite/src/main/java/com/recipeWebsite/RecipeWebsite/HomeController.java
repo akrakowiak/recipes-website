@@ -11,7 +11,12 @@ import java.security.Principal;
 public class HomeController {
 
     @GetMapping
-    public String getHomeView(Principal principal) {
+    public String homeView() {
         return "home";
+    }
+
+    @GetMapping("about-application")
+    public String aboutApplicationView() {
+        return "about-application";
     }
 }

@@ -1,0 +1,31 @@
+Food website private policy
+By using the Application, you agree to the collection, use, and sharing of your information as described in this Policy. If you do not agree with our policies and practices, do not use the Application.
+
+Collection of Information
+
+We collect information about you in the following ways:
+
+* Information you provide to us: We may collect information that you provide to us directly, such as when you create an account, fill out a form, or contact us. This information may include your name, email address, phone number, and other contact information.
+* Information we collect automatically: When you use the Application, we may automatically collect certain information about your device and your use of the Application. This information may include your IP address, browser type, device type, operating system, and other technical information. We may also collect information about your location, the pages you visit, and the actions you take on the Application.
+* Information we collect from external sources: We may also collect information about you from external sources, such as public databases and third-party APIs. This information may be used to supplement the information we collect directly from you and to improve the accuracy of our records.
+
+Use of Information
+
+* We use the information we collect for the following purposes:
+* To provide and improve the Application: We use the information we collect to operate and improve the Application and its features.
+* To communicate with you: We may use the information we collect to contact you directly, such as to respond to your requests or to send you newsletters or other updates.
+* For other business purposes: We may use the information we collect for other business purposes, such as to analyze Application usage and improve our products and services.
+
+Sharing of Information
+
+* We may share your information in the following ways:
+* With service providers: We may share your information with third-party service providers that perform certain services on our behalf. These services may include hosting, data analysis, and marketing assistance.
+* With business partners: We may share your information with business partners for joint marketing purposes or to offer you certain products or services.
+* As required by law: We may disclose your information if we are required to do so by law, such as in response to a subpoena or court order.
+* To protect our rights: We may disclose your information if we believe it is necessary to protect our rights, property, or safety, or that of our users or the public.
+
+Security
+
+* We take reasonable measures to protect the information we collect from loss, misuse, and unauthorized access, disclosure, alteration, or destruction. However, no Internet or email transmission is ever fully secure or error-free. Please take this into account when sending us information.
+* We also use appropriate security measures to protect the information we store in our databases, including the use of secure servers and encryption. However, please be aware that no security measures are perfect or impenetrable.Changes to this Policy
+* We may update this Policy from time to time to reflect changes to our practices or for other operational, legal, or regulatory reasons. Please check this page periodically for updates.

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
+    <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/about-application.css}">
+</head>
+<body>
+<div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/', showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
+<div id="container">
+    <h1 id="content-header">What's the application about?</h1>
+    <p class="content-paragraph"> On our website, you'll find various types of dishes to prepare.
+        Our application enables people to find their favorite meals
+        and discover other ones with the opportunity to search by their own diet, for instance: vegan or vegetarian.
+        You can also save your own recipes to share them with other people.
+        There are many other functionalities, such as the opportunity to
+        download files with a particular meal or bookmark it then you'll not have to look for them again.
+        We're focused on gathering together with great food.
+        The website has been made as a project for the computer science degree,
+        but anyone can use it on their own to look for,
+        and save recipes or just use its other functionalities.</p>
+    <div id="divider"></div>
+    <p class="content-paragraph">Authors: Krakowiak Adam, Czyżewski Mateusz, Karpiński Bartosz, Komorowski Krzysztof</p>
+    <a th:href="@{/private-policy/download}">
+        <button id="download-policy-button">Download private policy</button>
+    </a>
+</div>
+</body>
+</html>
