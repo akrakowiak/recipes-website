@@ -9,16 +9,25 @@
     <script th:src="@{/resources/js/rate-recipe.js}"></script>
 </head>
 <body>
-<div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/recipes/search/result', showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
+<div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = |/recipes/search/result/${recipeId}|, showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
 <div id="container">
     <div id="stars">
-        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
-        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
-        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
-        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
-        <img th:src="@{/resources/assets/images/star-outline-icon.png}" alt="star icon" class="star">
+        <form method="post" th:action="@{/recipes/rate/{recipeId}(recipeId = ${recipeId})}">
+            <fieldset>
+                <input type="radio" value="1" name="ratingValue" class="rating-radio-input">
+                <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
+                <input type="radio" value="2" name="ratingValue" class="rating-radio-input">
+                <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
+                <input type="radio" value="3" name="ratingValue" class="rating-radio-input">
+                <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
+                <input type="radio" value="4" name="ratingValue" class="rating-radio-input">
+                <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
+                <input type="radio" value="5" name="ratingValue" class="rating-radio-input">
+                <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
+            </fieldset>
+            <input type="submit" value="Rate" id="submit-button">
+        </form>
     </div>
-    <input type="submit" value="Rate" id="submit-button">
 </div>
 </body>
 </html>

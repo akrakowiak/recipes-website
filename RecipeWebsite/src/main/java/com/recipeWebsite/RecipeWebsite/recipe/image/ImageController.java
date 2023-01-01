@@ -1,8 +1,8 @@
 package com.recipeWebsite.RecipeWebsite.recipe.image;
 
+import com.recipeWebsite.RecipeWebsite.mapper.RecipeMapper;
 import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
-import com.recipeWebsite.RecipeWebsite.recipe.RecipeReadDto;
-import com.recipeWebsite.RecipeWebsite.recipe.RecipeService;
+import com.recipeWebsite.RecipeWebsite.recipe.search.RecipeSearchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -20,11 +20,12 @@ import static org.springframework.web.servlet.support.ServletUriComponentsBuilde
 @RequiredArgsConstructor
 public class ImageController {
 
-    private final RecipeService recipeService;
+    private final RecipeSearchService recipeSearchingService;
+    private final RecipeMapper recipeMapper;
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getRecipeImage(@PathVariable Long id) {
-        RecipeReadDto recipe = recipeService.getRecipeById(id);
+        Recipe recipe = recipeSearchingService.getRecipeById(id);
         byte[] image = recipe.getImage();
         if (image == null || image.length == 0) {
             String redirectionURL = fromCurrentContextPath().build().toUriString()

@@ -3,7 +3,6 @@ package com.recipeWebsite.RecipeWebsite.recipe.pdf;
 
 import com.lowagie.text.DocumentException;
 import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
-import com.recipeWebsite.RecipeWebsite.recipe.RecipeReadDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -31,7 +30,7 @@ public class PDFRecipeGenerator {
     private final ServletContext servletContext;
 
 
-    public File generateFile(RecipeReadDto recipe) throws IOException, DocumentException {
+    public File generateFile(Recipe recipe) throws IOException, DocumentException {
         String serverUrl = fromCurrentContextPath().build().toUriString();
         Context context = new Context();
         context.setVariable("recipe", recipe);

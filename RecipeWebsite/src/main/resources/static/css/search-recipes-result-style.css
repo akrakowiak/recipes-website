@@ -60,11 +60,17 @@ p {
 
 }
 
+.food-title {
+    display: flex;
+}
+
 .food-title-button {
     background-color: #4A9441;
     filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.2));
     height: 35px;
-    max-width: 50%;
+    min-width: 220px;
+    padding-left: 20px;
+    padding-right: 20px;
     color: #fff;
     font-size: 16px;
     display: flex;
@@ -101,9 +107,16 @@ p {
     margin-right: 5px;
 }
 
+.stars {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
 .stars > img {
     width: 18px;
     height: 18px;
+    margin-left: 5px;
 }
 
 #divider {
@@ -115,4 +128,10 @@ p {
 
 a {
     text-decoration: none;
+}
+
+.rating {
+    color: #4F4F4F;
+    margin-right: 5px;
+    margin-bottom: 5px;
 }

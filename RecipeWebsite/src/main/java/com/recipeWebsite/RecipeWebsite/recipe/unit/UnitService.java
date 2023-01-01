@@ -9,5 +9,4 @@ public interface UnitService {
     Unit getUnit(String name);
 
     void saveAll(Iterable<Unit> units);
-
 }

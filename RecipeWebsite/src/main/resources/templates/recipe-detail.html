@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
   <head>
     <meta charset="UTF-8" />
     <title>Recipe</title>
@@ -20,11 +20,14 @@
         <div id="left-content-section">
           <div id="recipe-information">
             <div class="stars">
-              <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
-              <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
-              <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
-              <img alt="star icon" th:src="@{/resources/assets/images/star-outline-icon.png}">
-              <img alt="star icon" th:src="@{/resources/assets/images/star-outline-icon.png}">
+              <img alt="star icon" th:src="@{${recipe.ratingsValue > 0} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+              <img alt="star icon" th:src="@{${recipe.ratingsValue >= 1.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+              <img alt="star icon" th:src="@{${recipe.ratingsValue >= 2.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+              <img alt="star icon" th:src="@{${recipe.ratingsValue >= 3.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+              <img alt="star icon" th:src="@{${recipe.ratingsValue >= 4.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+              <span th:if="${recipe.ratingsCount} == 0">Nobody has not rated recipe yet</span>
+              <span th:text="|${recipe.ratingsValue} / 5 (${recipe.ratingsCount} user rated)|" th:if="${recipe.ratingsCount} == 1"></span>
+              <span th:text="|${recipe.ratingsValue} / 5 (${recipe.ratingsCount} users rated)|" th:if="${recipe.ratingsCount} > 1"></span>
             </div>
             <h2 class="recipe-title" th:text="*{foodName}"></h2>
             <p class="recipe-description" th:text="*{summary}"></p>
@@ -35,9 +38,9 @@
                   <span>Show images</span>
                 </button>
               </a>
-              <a th:href="@{/recipes/rate/{id}(id = ${recipe.id})}">
+              <a th:href="@{/recipes/rate/{id}(id = ${recipe.id})}" sec:authorize="isAuthenticated()">
                 <button class="bottom-buttons">
-                  <img alt="PDF file icon" th:src="@{/resources/assets/images/star-outline-icon.png}">
+                  <img alt="PDF file icon" th:src="@{/resources/assets/images/star-outline-32px.png}">
                   <span>Rate recipe</span>
                 </button>
               </a>

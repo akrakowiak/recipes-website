@@ -1,4 +1,4 @@
-package com.recipeWebsite.RecipeWebsite.recipe;
+package com.recipeWebsite.RecipeWebsite.recipe.dto;
 
 import com.recipeWebsite.RecipeWebsite.recipe.ingredient.IngredientReadDto;
 import lombok.Builder;
@@ -21,5 +21,6 @@ public class RecipeReadDto {
     private String instructions;
     private String summary;
     private List<IngredientReadDto> ingredients;
-    private Double ratings;
+    private Double ratingsValue;
+    private Integer ratingsCount;
 }

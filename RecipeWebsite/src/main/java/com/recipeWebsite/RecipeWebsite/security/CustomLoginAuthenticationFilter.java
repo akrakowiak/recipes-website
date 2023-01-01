@@ -1,6 +1,6 @@
 package com.recipeWebsite.RecipeWebsite.security;
 
-import com.recipeWebsite.RecipeWebsite.login.LoginForm;
+import com.recipeWebsite.RecipeWebsite.login.LoginDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -23,20 +23,20 @@ public class CustomLoginAuthenticationFilter extends UsernamePasswordAuthenticat
     public Authentication attemptAuthentication(
             HttpServletRequest request, HttpServletResponse response) throws AuthenticationException {
 
-        LoginForm loginForm = new LoginForm();
-        loginForm.setEmail(request.getParameter("email"));
-        loginForm.setPassword(request.getParameter("password"));
-        loginForm.setRememberMe(request.getParameter("remember-me") != null);
+        LoginDto loginDto = LoginDto.builder()
+                .email(request.getParameter("email"))
+                .password(request.getParameter("password"))
+                .rememberMe(request.getParameter("remember-me") != null)
+                .build();
 
-        Errors errors = new BeanPropertyBindingResult(loginForm, "form");
-        validator.validate(loginForm, errors);
-
+        Errors errors = new BeanPropertyBindingResult(loginDto, "loginDto");
+        validator.validate(loginDto, errors);
         if(errors.hasErrors()) {
             throw new FieldsConstraintsAuthenticationException();
         }
 
         UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                loginForm.getEmail(), loginForm.getPassword());
+                loginDto.getEmail(), loginDto.getPassword());
         return authenticationManager.authenticate(authToken);
     }
 }

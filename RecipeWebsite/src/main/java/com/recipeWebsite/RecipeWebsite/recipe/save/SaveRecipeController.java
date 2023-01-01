@@ -1,6 +1,5 @@
 package com.recipeWebsite.RecipeWebsite.recipe.save;
 
-import com.recipeWebsite.RecipeWebsite.recipe.RecipeService;
 import com.recipeWebsite.RecipeWebsite.user.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -19,7 +18,7 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class SaveRecipeController {
 
-    private final RecipeService recipeService;
+    private final RecipeSaveService recipeSaveService;
 
     @GetMapping
     public String getSaveRecipeView(@ModelAttribute("recipe") RecipeSaveDto recipeSaveDto) {
@@ -34,7 +33,9 @@ public class SaveRecipeController {
         if(bindingResult.hasErrors()) {
             return "save-recipe";
         }
-        recipeService.saveRecipe(recipeSaveDto, currentUser.getId());
+        recipeSaveService.saveRecipe(
+                recipeSaveDto,
+                currentUser.getId());
         return "redirect:/";
     }
 

@@ -1,4 +1,4 @@
-package com.recipeWebsite.RecipeWebsite.recipe.mapper;
+package com.recipeWebsite.RecipeWebsite.mapper;
 
 import com.recipeWebsite.RecipeWebsite.recipe.ingredient.Ingredient;
 import com.recipeWebsite.RecipeWebsite.recipe.ingredient.IngredientReadDto;

@@ -16,17 +16,17 @@ import javax.validation.Valid;
 @PropertySource("classpath:messages.properties")
 @RequiredArgsConstructor
 public class RegisterController {
-    private final RegisterService service;
+    private final RegisterServiceImpl service;
 
     @GetMapping
-    public String getRegisterForm(@ModelAttribute("form") RegisterForm form) {
+    public String registrationView(@ModelAttribute("form") RegisterDto form) {
         return "register";
     }
 
     @PostMapping
     public String createNewUser(
             @Value("${form.register.success}") String successMessage,
-            @Valid @ModelAttribute("form") RegisterForm form,
+            @Valid @ModelAttribute("form") RegisterDto form,
             BindingResult bindingResult,
             RedirectAttributes redirectAttributes) {
 

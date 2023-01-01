@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
+    <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
 </head>
 <body>
-
+<div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/', showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
+<div id="container">
+</div>
 </body>
 </html>

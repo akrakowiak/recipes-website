@@ -54,3 +54,17 @@ body {
     cursor: pointer;
     transition: all 0.2s;
 }
+
+input[type=radio] {
+    display: none;
+}
+
+fieldset {
+    border: none;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

@@ -29,11 +29,12 @@
                         <p th:text="|Time to prepare: ${recipe.timeToPrepare} min|"></p>
                     </div>
                     <div class="stars">
-                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
-                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
-                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
-                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
-                        <img alt="star icon" th:src="@{/resources/assets/images/star-filled-icon.png}">
+                        <span th:if="${recipe.ratingsCount > 0}" th:text="|${recipe.ratingsValue} / 5|" class="rating"></span>
+                        <img alt="star icon" th:src="@{${recipe.ratingsValue > 0} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 1.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 2.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 3.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
+                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 4.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
                     </div>
                 </div>
             </div>

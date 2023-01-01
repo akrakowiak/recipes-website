@@ -1,4 +1,4 @@
-package com.recipeWebsite.RecipeWebsite.recipe.policy;
+package com.recipeWebsite.RecipeWebsite.policy;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;

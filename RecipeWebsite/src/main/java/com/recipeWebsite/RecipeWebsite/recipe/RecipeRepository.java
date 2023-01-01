@@ -10,7 +10,10 @@ import java.util.List;
 @Repository
 public interface RecipeRepository extends JpaRepository<Recipe, Long> {
 
-    @Query(value = "SELECT * FROM RECIPES R WHERE R.USER_ID = :userId", nativeQuery = true)
+    @Query("""
+            SELECT r
+            FROM Recipe r
+            WHERE r.createdBy.id = :userId
+            """)
     List<Recipe> findRecipesCreatedByUser(@Param("userId") Long userId);
-
 }

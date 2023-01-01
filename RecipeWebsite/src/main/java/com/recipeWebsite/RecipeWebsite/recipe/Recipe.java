@@ -52,15 +52,13 @@ public class Recipe {
     @ManyToMany(cascade = ALL)
     @JoinTable(name = "recipes_ingredients")
     private List<Ingredient> ingredients;
-//    @OneToMany
-//    private List<Rating> ratings;
+    @OneToMany(mappedBy = "recipe")
+    private List<Rating> ratings;
     @CreationTimestamp
     private LocalDateTime createdOn;
     @UpdateTimestamp
     private LocalDateTime updatedOn;
-//    @NotNull
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User createdBy;
-
 }

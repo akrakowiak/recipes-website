@@ -7,5 +7,4 @@ import org.springframework.stereotype.Repository;
 public interface UnitRepository extends JpaRepository<Unit, Long> {
 
     Unit findByName(String name);
-
 }

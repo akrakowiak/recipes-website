@@ -28,5 +28,4 @@ public class Unit {
     public Unit(String name) {
         this.name = name;
     }
-
 }

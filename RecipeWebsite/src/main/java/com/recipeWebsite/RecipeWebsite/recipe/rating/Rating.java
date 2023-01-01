@@ -1,6 +1,9 @@
 package com.recipeWebsite.RecipeWebsite.recipe.rating;
 
+import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
 import com.recipeWebsite.RecipeWebsite.user.User;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -12,6 +15,8 @@ import javax.validation.constraints.NotNull;
 import static javax.persistence.GenerationType.IDENTITY;
 
 @Data
+@Builder
+@AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "ratings")
 @Entity
@@ -21,8 +26,13 @@ public class Rating {
     @GeneratedValue(strategy = IDENTITY)
     private Long id;
     @Min(1) @Max(5)
-    private Integer value;
+    private Integer ratingValue;
     @NotNull
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
-
+    @NotNull
+    @ManyToOne
+    @JoinColumn(name = "recipe_id")
+    private Recipe recipe;
 }
