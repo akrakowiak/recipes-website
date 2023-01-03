@@ -19,22 +19,22 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
-@RequestMapping("/recipes/search")
+@RequestMapping("/recipes")
 @SessionAttributes({"searchingResult"})
 @RequiredArgsConstructor
 public class RecipeSearchController {
 
-    private final RecipeSearchService recipeSearchingService;
+    private final RecipeSearchService recipeSearchService;
     private final RecipeMapper recipeMapper;
 
-    @GetMapping
+    @GetMapping("/search")
     public String searchRecipesView(
             @ModelAttribute RecipeSearchDto searchingDto, SessionStatus sessionStatus) {
         sessionStatus.setComplete();
         return "search-recipes";
     }
 
-    @PostMapping
+    @PostMapping("/search")
     public String searchRecipes(@Valid @ModelAttribute RecipeSearchDto recipeSearchingDto,
                                 BindingResult bindingResult, Model model) {
         log.info("Searching recipe by {}", recipeSearchingDto);
@@ -42,7 +42,7 @@ public class RecipeSearchController {
             return "search-recipes";
         }
 
-        List<Recipe> recipesList = recipeSearchingService.getRecipes(recipeSearchingDto);
+        List<Recipe> recipesList = recipeSearchService.getRecipes(recipeSearchingDto);
         List<RecipeReadDto> recipesDtoList = recipesList.stream()
                 .map(recipeMapper::mapToDto)
                 .collect(Collectors.toList());
@@ -50,22 +50,22 @@ public class RecipeSearchController {
         return "redirect:/recipes/search/result";
     }
 
-    @GetMapping("/result")
+    @GetMapping("/search/result")
     public String getResultOfSearchingRecipes(Model model) {
         return "search-recipes-result";
     }
 
-    @GetMapping("/result/{id}")
+    @GetMapping("/search/result/{id}")
     public String recipeDetail(@PathVariable Long id, Model model) {
-        Recipe recipe = recipeSearchingService.getRecipeById(id);
+        Recipe recipe = recipeSearchService.getRecipeById(id);
         RecipeReadDto recipeReadDto = recipeMapper.mapToDto(recipe);
         model.addAttribute("recipe", recipeReadDto);
         return "recipe-detail";
     }
 
-    @GetMapping("/user")
+    @GetMapping("/created-by-user")
     public String recipesCreatedByUser(@AuthenticationPrincipal User user, Model model) {
-        List<Recipe> recipes = recipeSearchingService.getRecipesCreatedByUser(user.getId());
+        List<Recipe> recipes = recipeSearchService.getRecipesCreatedByUser(user.getId());
         List<RecipeReadDto> recipesDtoList = recipes.stream()
                 .map(recipeMapper::mapToDto)
                 .collect(Collectors.toList());

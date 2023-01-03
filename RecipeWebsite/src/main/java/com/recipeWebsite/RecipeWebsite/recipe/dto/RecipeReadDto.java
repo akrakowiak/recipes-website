@@ -15,8 +15,7 @@ public class RecipeReadDto {
     private Integer timeToPrepare;
     private boolean vegan;
     private boolean vegetarian;
-    private byte[] image;
-    private String imageType;
+    private boolean hasImage;
     private String cuisine;
     private String instructions;
     private String summary;

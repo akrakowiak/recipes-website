@@ -17,7 +17,10 @@
     <div th:each="recipe : ${searchingResult}" >
         <a href="#" th:href="@{/recipes/search/result/{recipeId}(recipeId = ${recipe.id})}">
             <div class="recipe">
-                <div class="food-image" th:style="|background-image: url(@{/recipes/image/{id}(id = ${recipe.id})})|">
+                <div class="food-image" th:style="|background-image: url(@{/recipes/image/{id}(id = ${recipe.id})});
+                background-size: ${recipe.hasImage ? 'cover' : 'contain'};
+                background-repeat: no-repeat;
+                background-position: center;|">
                     <img alt="bookmark icon" th:src="@{/resources/assets/images/bookmark-filled-icon.png}" class="bookmark-icon">
                 </div>
                 <div class="food-title">

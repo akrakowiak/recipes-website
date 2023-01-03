@@ -11,7 +11,7 @@
 <div id="header">
     <div th:replace="~{fragments/logo :: logo}"></div>
     <div id="header-center-options">
-        <a th:href="@{/recipes/search/user}" sec:authorize="hasRole('ROLE_USER')">Your recipes</a>
+        <a th:href="@{/recipes/created-by-user}" sec:authorize="hasRole('ROLE_USER')">Your recipes</a>
         <a th:href="@{/recipes/random}">Bookmarked recipes</a>
         <a th:href="@{/about-application}">About application</a>
     </div>

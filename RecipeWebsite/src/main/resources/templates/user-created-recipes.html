@@ -2,13 +2,33 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Recipe Website</title>
     <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/user-created-recipes.css}">
 </head>
 <body>
 <div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/', showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
 <div id="container">
+    <h2>List of recipes that you created</h2>
+    <span th:text="|Number of recipes: ${#lists.size(recipes)}|"></span>
+    <div id="divider"></div>
+    <div th:each="recipe : ${recipes}">
+        <a th:href="@{/recipes/search/result/{recipeId}(recipeId = ${recipe.id})}">
+            <div class="recipe">
+                <div class="food-image" th:style="|background-image: url(@{/recipes/image/{id}(id = ${recipe.id})}); background-size: ${recipe.hasImage ? 'cover' : 'contain'}; background-repeat: no-repeat; background-position: center;|"></div>
+                <div class="recipe-menu" th:style="|border-top: ${recipe.hasImage ? 'none' : '1px solid #E3E3E3'}|">
+                    <div class="food-title-button" th:text="${recipe.foodName}"></div>
+                    <a href="#">
+                        <button class="update-recipe-button">Update</button>
+                    </a>
+                    <form method="post" th:action="@{/recipes/{id}/delete(id = ${recipe.id})}">
+                        <input type="submit" value="Delete" class="delete-recipe-button">
+                    </form>
+                </div>
+            </div>
+        </a>
+    </div>
 </div>
 </body>
 </html>
