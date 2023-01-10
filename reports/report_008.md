@@ -22,10 +22,12 @@
 |------|-------|--------------|
 
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin -3)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
+| 15.12.2022 | 1h | Poprawa pracy kodu backend aplikacji |
+| 19.12.2022 | 2h | Optymalizacja skryptów użytych w programie |
 
 
 **2022-12-21** - **2022-12-27**
@@ -40,5 +42,5 @@ Dokończenie funkcji oceny przepisu, praca nad ekranem wyświetlania przepisów 
 ### Karpiński Bartosz (szacowana liczba godzin -)
 -
 
-### Komorowski Krzysztof (szacowana liczba godzin -)
-- 
+### Komorowski Krzysztof (szacowana liczba godzin -3)
+- Optymalizacja funkcji oceny przepisu, funkcji modyfikacji i usuwania przepisów i ogólnej edycji.
