@@ -29,11 +29,14 @@
 | 02.01.2023 | 1h | Poprawki nad kodem HTML i CSS |
 | 06.01.2023 | 1h | Poprawki nad kodem HTML i CSS |
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin -4)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-
+| 24.12.2022 | 1h | Poprawa i optymalizacja działania kodu w aplikacji |
+| 29.12.2022 | 1h | Poprawa i optymalizacja działania kodu w aplikacji |
+| 03.01.2023 | 1h | Poprawa i optymalizacja działania kodu w aplikacjiS |
+| 07.01.2023 | 1h | Poprawa i optymalizacja działania kodu w aplikacjiS |
 
 **2023-01-11** - **2023-01-17**
 Zrobienie funkcji edytowania przepisu i stworzenie funkcji umożliwiającej wyświetlanie losowego przepisu
@@ -47,5 +50,5 @@ Zrobienie funkcji edytowania przepisu i stworzenie funkcji umożliwiającej wyś
 ### Karpiński Bartosz (szacowana liczba godzin -)
 -
 
-### Komorowski Krzysztof (szacowana liczba godzin -)
-- 
+### Komorowski Krzysztof (szacowana liczba godzin -4)
+- Poprawa i optymalizacja działania kodu w aplikacji
