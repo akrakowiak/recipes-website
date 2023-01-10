@@ -1,15 +1,14 @@
 package com.recipeWebsite.RecipeWebsite.user;
 
+import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 
 
@@ -27,6 +26,12 @@ public class User implements UserDetails {
     private Long id;
     private String email;
     private String password;
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "recipe_id")
+    )
+    private List<Recipe> bookmarkedRecipes;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

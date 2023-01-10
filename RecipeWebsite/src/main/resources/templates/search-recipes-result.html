@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
     <link rel="stylesheet" th:href="@{/resources/css/search-recipes-result-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/recipe.css}">
+    <script th:src="@{/resources/js/bookmark-recipe.js}"></script>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Recipe Website</title>
 </head>
 <body>
 <div th:replace="fragments/secondary-header :: secondary-header(backUrl = '/recipes/search', showDownloadButton = false, downloadRecipeUrl = '#')"></div>
@@ -14,36 +16,9 @@
     <p id="results-count" th:text="|Results: ${#lists.size(searchingResult)}|"></p>
     <div id="divider"></div>
     <p th:unless="${searchingResult}">There's no any result</p>
-    <div th:each="recipe : ${searchingResult}" >
-        <a href="#" th:href="@{/recipes/search/result/{recipeId}(recipeId = ${recipe.id})}">
-            <div class="recipe">
-                <div class="food-image" th:style="|background-image: url(@{/recipes/image/{id}(id = ${recipe.id})});
-                background-size: ${recipe.hasImage ? 'cover' : 'contain'};
-                background-repeat: no-repeat;
-                background-position: center;|">
-                    <img alt="bookmark icon" th:src="@{/resources/assets/images/bookmark-filled-icon.png}" class="bookmark-icon">
-                </div>
-                <div class="food-title">
-                    <div class="food-title-button" th:text="${recipe.foodName}"></div>
-                </div>
-                <div class="food-bottom-content">
-                    <div class="time">
-                        <img alt="clock icon" th:src="@{/resources/assets/images/clock-icon.png}">
-                        <p th:text="|Time to prepare: ${recipe.timeToPrepare} min|"></p>
-                    </div>
-                    <div class="stars">
-                        <span th:if="${recipe.ratingsCount > 0}" th:text="|${recipe.ratingsValue} / 5|" class="rating"></span>
-                        <img alt="star icon" th:src="@{${recipe.ratingsValue > 0} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
-                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 1.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
-                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 2.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
-                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 3.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
-                        <img alt="star icon" th:src="@{${recipe.ratingsValue >= 4.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
-                    </div>
-                </div>
-            </div>
-        </a>
-    </a>
-</div>
+    <div th:each="recipe : ${searchingResult}" th:remove="tag">
+        <div th:replace="~{fragments/recipe :: recipe(recipe = ${recipe})}"></div>
+    </div>
 </div>
 <br>
 </body>

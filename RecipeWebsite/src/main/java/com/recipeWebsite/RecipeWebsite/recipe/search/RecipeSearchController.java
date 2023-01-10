@@ -2,6 +2,7 @@ package com.recipeWebsite.RecipeWebsite.recipe.search;
 
 import com.recipeWebsite.RecipeWebsite.mapper.RecipeMapper;
 import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
+import com.recipeWebsite.RecipeWebsite.recipe.bookmark.RecipeBookmarkService;
 import com.recipeWebsite.RecipeWebsite.recipe.dto.RecipeReadDto;
 import com.recipeWebsite.RecipeWebsite.user.User;
 import lombok.RequiredArgsConstructor;
@@ -20,11 +21,12 @@ import java.util.stream.Collectors;
 @Slf4j
 @Controller
 @RequestMapping("/recipes")
-@SessionAttributes({"searchingResult"})
+@SessionAttributes({"searchingResult", "bookmarkedRecipesId"})
 @RequiredArgsConstructor
 public class RecipeSearchController {
 
     private final RecipeSearchService recipeSearchService;
+    private final RecipeBookmarkService recipeBookmarkService;
     private final RecipeMapper recipeMapper;
 
     @GetMapping("/search")
@@ -35,7 +37,8 @@ public class RecipeSearchController {
     }
 
     @PostMapping("/search")
-    public String searchRecipes(@Valid @ModelAttribute RecipeSearchDto recipeSearchingDto,
+    public String searchRecipes(@AuthenticationPrincipal User currentUser,
+                                @Valid @ModelAttribute RecipeSearchDto recipeSearchingDto,
                                 BindingResult bindingResult, Model model) {
         log.info("Searching recipe by {}", recipeSearchingDto);
         if (bindingResult.hasErrors()) {
@@ -51,7 +54,12 @@ public class RecipeSearchController {
     }
 
     @GetMapping("/search/result")
-    public String getResultOfSearchingRecipes(Model model) {
+    public String getResultOfSearchingRecipes(@AuthenticationPrincipal User currentUser, Model model) {
+        List<Long> bookmarkedRecipesId = List.of();
+        if(currentUser != null) {
+            bookmarkedRecipesId = recipeBookmarkService.getBookmarkedRecipesId(currentUser.getId());
+        }
+        model.addAttribute("bookmarkedRecipesId", bookmarkedRecipesId);
         return "search-recipes-result";
     }
 
