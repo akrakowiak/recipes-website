@@ -56,24 +56,33 @@ body {
 }
 
 #header-center-options {
-  flex-basis: 30%;
+  flex-basis: 50%;
   height: 65px;
   display: flex;
   flex-direction: row;
   align-items: center;
 }
 
+#header-right-options {
+  flex-basis: 30%;
+  padding: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  align-items: center;
+}
+
 @media (max-width: 1200px) {
   #logo {
-    flex-basis: 30%;
+    flex-basis: 20%;
   }
 
   #header-center-options {
-    flex-basis: 40%;
+    flex-basis: 60%;
   }
 
   #header-right-options {
-    flex-basis: 30%;
+    flex-basis: 20%;
   }
 }
 
@@ -83,11 +92,11 @@ body {
   }
 
   #header-center-options {
-    flex-basis: 50%;
+    flex-basis: 60%;
   }
 
   #header-right-options {
-    flex-basis: 30%;
+    flex-basis: 20%;
   }
 }
 
@@ -110,15 +119,6 @@ body {
   margin-right: 15px;
   margin-left: 15px;
   color: #d0d0d0;
-}
-
-#header-right-options {
-  flex-basis: 50%;
-  padding: 12px;
-  display: flex;
-  flex-direction: row;
-  justify-content: right;
-  align-items: center;
 }
 
 #login-button,
@@ -207,22 +207,6 @@ a {
   font-weight: lighter;
 }
 
-@media (max-height: 800px) {
-  #container-left-side > h1 {
-    font-size: 35px;
-  }
-
-  #container-left-side > h3 {
-    font-size: 27px;
-    color: blue;
-  }
-
-  #container-right-side > img {
-    max-width: 70%;
-    max-height: 70%;
-  }
-}
-
 @media (max-width: 1600px) {
   #container-left-side > h3 {
     font-size: 30px;
@@ -257,6 +241,21 @@ a {
 
   #container-left-side > h3 {
     font-size: 24px;
+  }
+}
+
+@media (max-height: 800px) {
+  #container-left-side > h1 {
+    font-size: 35px;
+  }
+
+  #container-left-side > h3 {
+    font-size: 24px;
+  }
+
+  #container-right-side > img {
+    max-width: 70%;
+    max-height: 70%;
   }
 }
 
