@@ -24,10 +24,10 @@
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-| 23.12.2022 | 1h | Poprawki nad kodem HTML i CSS |
-| 28.12.2022 | 1h | Poprawki nad kodem HTML i CSS |
-| 02.01.2023 | 1h | Poprawki nad kodem HTML i CSS |
-| 06.01.2023 | 1h | Poprawki nad kodem HTML i CSS |
+| 23.12.2022 | 1h | Poprawki nad stroną internetową z przepisami |
+| 28.12.2022 | 1h | Poprawki nad stroną internetową z przepisami |
+| 02.01.2023 | 1h | Poprawki nad stroną internetową z przepisami |
+| 06.01.2023 | 1h | Poprawki nad stroną internetową z przepisami |
 
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin -4)
 
@@ -42,7 +42,7 @@
 Zrobienie funkcji edytowania przepisu i stworzenie funkcji umożliwiającej wyświetlanie losowego przepisu
 
 ### Krakowiak Adam (szacowana liczba godzin - 4)
-- Poprawki kodu z warstwy HTML i CSS (c.d.)
+- Poprawki nad stroną internetową z przepisami (c.d.)
 
 ### Czyżewski Mateusz (szacowana liczba godzin - 3)
 - Wykonanie funkcji edytowania przepisu
