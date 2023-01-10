@@ -20,11 +20,14 @@
 
 
 
-### Krakowiak Adam (łączna liczba przepracowanych godzin -)
+### Krakowiak Adam (łączna liczba przepracowanych godzin - 4
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-
+| 23.12.2022 | 1h | Poprawki nad kodem HTML i CSS |
+| 28.12.2022 | 1h | Poprawki nad kodem HTML i CSS |
+| 02.01.2023 | 1h | Poprawki nad kodem HTML i CSS |
+| 06.01.2023 | 1h | Poprawki nad kodem HTML i CSS |
 
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
 
@@ -35,8 +38,8 @@
 **2023-01-11** - **2023-01-17**
 Zrobienie funkcji edytowania przepisu i stworzenie funkcji umożliwiającej wyświetlanie losowego przepisu
 
-### Krakowiak Adam (szacowana liczba godzin -)
-- 
+### Krakowiak Adam (szacowana liczba godzin - 4)
+- Poprawki kodu z warstwy HTML i CSS (c.d.)
 
 ### Czyżewski Mateusz (szacowana liczba godzin - 3)
 - Wykonanie funkcji edytowania przepisu
