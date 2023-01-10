@@ -25,10 +25,12 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 | 03.12.2022 | 2h | Praca nad ekranem wyszukiwania             |
 | 05.12.2022 | 1h | Praca nad ekranem wyszukiwania             |
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin - )
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin - 5 )
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
+| 04.12.2022 | 2h | Praca nad ekranem wyszukiwania             |
+| 05.12.2022 | 1h | Praca nad widokiem do dodawania przepisu   |
 
 **2022-12-07** - **2022-12-14**
 Praca nad widokami wyszukiwania przepisów, wyświetlenia pojedyńczego przepisu oraz przepisów użytkownika
@@ -42,5 +44,6 @@ Praca nad widokami wyszukiwania przepisów, wyświetlenia pojedyńczego przepisu
 ### Karpiński Bartosz (szacowana liczba godzin - 4)
 - Stworzenie ekranu dotyczacego opisu przygotowania potrawy
 
-### Komorowski Krzysztof (szacowana liczba godzin - )
--
+### Komorowski Krzysztof (szacowana liczba godzin - 4)
+- Poprawa i optymalizacja kodu
+- Dopracowanie Layoutu strony
