@@ -9,10 +9,12 @@
 | 18.12.2022 | 2h | Zrobienie skryptów po stronie klienta związanych z ekranem przepisu |
 
 
-### Karpiński Bartosz (łączna liczba przepracowanych godzin -)
+### Karpiński Bartosz (łączna liczba przepracowanych godzin -2)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
+| 16.12.2022 | 1h | Poprawa działania ekranu wyszukiwania przepisów |
+| 19.12.2022 | 1h |Poprawa działania ekranu wyszukiwania przepisów |
 
 
 
@@ -40,8 +42,8 @@ Dokończenie funkcji oceny przepisu, praca nad ekranem wyświetlania przepisów 
 ### Czyżewski Mateusz (szacowana liczba godzin - 4)
 - Dokończenie pracy na możliwością oceny przepisu
 
-### Karpiński Bartosz (szacowana liczba godzin -)
--
+### Karpiński Bartosz (szacowana liczba godzin -4)
+- Testowanie i wyszukiwanie błędów w działaniu strony
 
 ### Komorowski Krzysztof (szacowana liczba godzin -)
 - 
