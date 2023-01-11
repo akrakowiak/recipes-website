@@ -17,7 +17,10 @@
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-
+| 23.12.2022 | 1h |  Testowanie i wyszukiwanie błędów w działaniu strony |
+| 30.12.2022 | 1h |  Testowanie i wyszukiwanie błędów w działaniu strony  |
+| 04.01.2023 | 1h |  Testowanie i wyszukiwanie błędów w działaniu strony  |
+| 05.01.2023 | 1h |  Testowanie i wyszukiwanie błędów w działaniu strony  |
 
 
 ### Krakowiak Adam (łączna liczba przepracowanych godzin - 4
@@ -47,8 +50,8 @@ Zrobienie funkcji edytowania przepisu i stworzenie funkcji umożliwiającej wyś
 ### Czyżewski Mateusz (szacowana liczba godzin - 3)
 - Wykonanie funkcji edytowania przepisu
 
-### Karpiński Bartosz (szacowana liczba godzin -)
--
+### Karpiński Bartosz (szacowana liczba godzin -4)
+-Poprawa w działaniu strony
 
 ### Komorowski Krzysztof (szacowana liczba godzin -4)
 - Poprawa i optymalizacja działania kodu w aplikacji
