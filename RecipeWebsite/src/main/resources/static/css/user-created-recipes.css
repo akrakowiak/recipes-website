@@ -126,3 +126,93 @@ h2 {
 #divider {
     margin-top: 20px;
 }
+
+#dropdown {
+    display: none;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: black;
+    opacity: 0.5;
+}
+
+.modal-menu {
+    width: 550px;
+    background-color: #fff;
+    position: absolute;
+    top: 30%;
+    left: 0;
+    right: 0;
+    margin: auto;
+    z-index: 100;
+    border-radius: 10px;
+    filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.2));
+    display: none;
+    flex-direction: column;
+    justify-content: stretch;
+    align-items: center;
+    padding-bottom: 20px;
+}
+
+.modal-navbar {
+    width: 100%;
+    height: 35px;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    align-items: center;
+}
+
+.modal-navbar img {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.modal-navbar img:hover {
+    cursor: pointer;
+}
+
+.modal-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #E3E3E3;
+    display: block;
+}
+
+.modal-header {
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.modal-content {
+    text-align: center;
+    font-size: 15px;
+    color: #4F4F4F;
+    padding: 0 30px;
+    margin-top: 8px;
+}
+
+.delete-recipe-modal-button {
+  background-color: #CA645D;
+  height: 35px;
+  color: #fff;
+  font-size: 15px;
+  padding: 2px 100px;
+  border: none;
+  border-radius: 5px;
+  filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.25));
+  transition: all 0.2s;
+  font-weight: w200;
+  margin-top: 30px;
+  transition: all .2s;
+}
+
+.delete-recipe-modal-button:hover {
+    cursor: pointer;
+    background-color: #BB5A53;
+    transition: all .2s;
+}

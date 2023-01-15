@@ -6,10 +6,12 @@
     <th:block th:insert="fragments/app-properties :: app-properties"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
     <link rel="stylesheet" th:href="@{/resources/css/user-created-recipes.css}">
+    <script th:src="@{/resources/js/modal-menu.js}"></script>
 </head>
 <body>
 <div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = '/', showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
 <div id="container">
+    <div id="dropdown"></div>
     <h2>List of recipes that you created</h2>
     <span th:text="|Number of recipes: ${#lists.size(recipes)}|"></span>
     <div id="divider"></div>
@@ -22,12 +24,21 @@
                     <a href="#">
                         <button class="update-recipe-button">Update</button>
                     </a>
-                    <form method="post" th:action="@{/recipes/{id}/delete(id = ${recipe.id})}">
-                        <input type="submit" value="Delete" class="delete-recipe-button">
-                    </form>
+                    <input type="submit" value="Delete" class="delete-recipe-button">
                 </div>
             </div>
         </a>
+        <div class="modal-menu">
+            <div class="modal-navbar">
+                <img th:src="@{/resources/assets/images/exit.png}" alt="exit icon">
+            </div>
+            <div class="modal-divider"></div>
+            <h2 class="modal-header">Are you sure to delete this recipe?</h2>
+            <span class="modal-content">Deleting this recipe will cause it’ll disappear for other users and won't be available to cancel this operation</span>
+            <form method="post" th:action="@{/recipes/{id}/delete(id = ${recipe.id})}">
+                <input type="submit" value="Delete" class="delete-recipe-modal-button">
+            </form>
+        </div>
     </div>
 </div>
 </body>
