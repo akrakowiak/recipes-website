@@ -28,10 +28,13 @@ np. Analiza dostępnych narzędzi. Wybór języka programowania. Narzędzie A wy
 |------|-------|--------------|
 
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin - 4)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
+| 08.12.2022 | 1.h | Dokonywanie poprawek i optymalizacji działania programu |
+| 09.12.2022 | 1.5h | Praca nad ekranami i skryptami w kodzie |
+| 10.12.2022 | 1.5h | Sprawdzenie działania programu i dokonanie popraw |
 
 
 **2022-12-14** - **2022-12-20**
@@ -47,5 +50,6 @@ Praca nad funkcją ocenania przepisów przez użytkowników oraz stworzenie wido
 ### Karpiński Bartosz (szacowana liczba godzin -4)
 -Praca nad kolejnym ekranem
 
-### Komorowski Krzysztof (szacowana liczba godzin -)
-- 
+### Komorowski Krzysztof (szacowana liczba godzin -4)
+- Praca nad ekranami
+- Praca nad optymalizacją kodu i jego działania
