@@ -4,6 +4,8 @@ import com.recipeWebsite.RecipeWebsite.mapper.RecipeMapper;
 import com.recipeWebsite.RecipeWebsite.recipe.Recipe;
 import com.recipeWebsite.RecipeWebsite.recipe.bookmark.RecipeBookmarkService;
 import com.recipeWebsite.RecipeWebsite.recipe.dto.RecipeReadDto;
+import com.recipeWebsite.RecipeWebsite.recipe.rating.Rating;
+import com.recipeWebsite.RecipeWebsite.recipe.rating.RatingService;
 import com.recipeWebsite.RecipeWebsite.user.User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +29,7 @@ public class RecipeSearchController {
 
     private final RecipeSearchService recipeSearchService;
     private final RecipeBookmarkService recipeBookmarkService;
+    private final RatingService ratingService;
     private final RecipeMapper recipeMapper;
 
     @GetMapping("/search")
@@ -79,5 +82,13 @@ public class RecipeSearchController {
                 .collect(Collectors.toList());
         model.addAttribute("recipes", recipesDtoList);
         return "user-created-recipes";
+    }
+
+    @GetMapping("/search/result/{id}/ratings")
+    public String recipeRatingsList(@PathVariable("id") Long recipeId, Model model) {
+        List<Rating> ratings = ratingService.findRatingsByRecipe(recipeId);
+        model.addAttribute("ratings", ratings);
+        model.addAttribute("recipeId", recipeId);
+        return "ratings-list";
     }
 }

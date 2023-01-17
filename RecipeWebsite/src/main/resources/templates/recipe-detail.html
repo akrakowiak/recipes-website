@@ -19,16 +19,18 @@
       <div id="center-content-section">
         <div id="left-content-section">
           <div id="recipe-information">
+            <a th:href="@{/recipes/search/result/{id}/ratings(id = ${recipe.id})}">
             <div class="stars">
               <img alt="star icon" th:src="@{${recipe.ratingsValue > 0} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
               <img alt="star icon" th:src="@{${recipe.ratingsValue >= 1.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
               <img alt="star icon" th:src="@{${recipe.ratingsValue >= 2.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
               <img alt="star icon" th:src="@{${recipe.ratingsValue >= 3.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
               <img alt="star icon" th:src="@{${recipe.ratingsValue >= 4.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}">
-              <span th:if="${recipe.ratingsCount} == 0">Nobody has not rated recipe yet</span>
+              <span th:if="${recipe.ratingsCount} == 0">Nobody has not rated this recipe yet</span>
               <span th:text="|${recipe.ratingsValue} / 5 (${recipe.ratingsCount} user rated)|" th:if="${recipe.ratingsCount} == 1"></span>
               <span th:text="|${recipe.ratingsValue} / 5 (${recipe.ratingsCount} users rated)|" th:if="${recipe.ratingsCount} > 1"></span>
             </div>
+            </a>
             <h2 class="recipe-title" th:text="*{foodName}"></h2>
             <p class="recipe-description" th:text="*{summary}"></p>
             <div id="buttons">

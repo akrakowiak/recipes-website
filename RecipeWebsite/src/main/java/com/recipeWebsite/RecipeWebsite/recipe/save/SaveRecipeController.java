@@ -29,7 +29,7 @@ public class SaveRecipeController {
     public String saveRecipe(
             @AuthenticationPrincipal User currentUser,
             @Valid @ModelAttribute("recipe") RecipeSaveDto recipeSaveDto,
-            BindingResult bindingResult) throws IOException {
+            BindingResult bindingResult) {
         if(bindingResult.hasErrors()) {
             return "save-recipe";
         }

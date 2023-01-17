@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Recipe Website</title>
+    <th:block th:insert="~{fragments/app-properties :: app-properties}"></th:block>
+    <link rel="stylesheet" th:href="@{/resources/css/header-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/ratings-list.css}">
+</head>
+<body>
+<div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = |/recipes/search/result/${recipeId}|, showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
+<div id="container">
+    <div th:each="rating : ${ratings}" th:remove="tag">
+        <div class="rating">
+            <div class="user-circle-avatar" th:text="${#strings.capitalize(#strings.substring(rating.user.email, 0, 1))}"></div>
+            <div class="rating-right-content">
+                <div class="user-rating-content">
+                    <div class="user-email" th:text="${rating.user.email}"></div>
+                    <div class="stars">
+                        <img alt="star icon" th:src="@{${rating.ratingValue > 0} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}" class="star">
+                        <img alt="star icon" th:src="@{${rating.ratingValue >= 1.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}" class="star">
+                        <img alt="star icon" th:src="@{${rating.ratingValue >= 2.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}" class="star">
+                        <img alt="star icon" th:src="@{${rating.ratingValue >= 3.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}" class="star">
+                        <img alt="star icon" th:src="@{${rating.ratingValue >= 4.5} ? '/resources/assets/images/star-filled-32px.png' : '/resources/assets/images/star-outline-32px.png'}" class="star">
+                    </div>
+                </div>
+                <div class="user-rating-description" th:text="${rating.description}"></div>
+            </div>
+        </div>
+        <div class="divider"></div>
+    </div>
+</div>
+</body>
+</html>

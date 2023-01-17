@@ -23,13 +23,17 @@ public class RatingServiceImpl implements RatingService {
 
     @Override
     @Transactional
-    public void rateRecipe(Long userId, Long recipeId, Integer ratingValue) {
-        log.info("User is rating recipe (userID = {}, recipeID = {}, ratingValue = {})",
-                userId, recipeId, ratingValue);
-
+    public void rateRecipe(Long userId, Long recipeId, RatingAddDto ratingDto) {
         Optional<Rating> userRating = ratingRepository.findByUserAndRecipe(userId, recipeId);
+
+        /*
+            check whether user has already rated this recipe
+            if did then just update previous value
+            otherwise add a new rating into the database
+        */
         if(userRating.isPresent()) {
-            userRating.get().setRatingValue(ratingValue);
+            userRating.get().setRatingValue(ratingDto.getRatingValue());
+            userRating.get().setDescription(ratingDto.getDescription());
             return;
         }
 
@@ -38,7 +42,8 @@ public class RatingServiceImpl implements RatingService {
 
         List<Rating> currentRecipeRatings = recipe.getRatings();
         Rating newRating = Rating.builder()
-                .ratingValue(ratingValue)
+                .ratingValue(ratingDto.getRatingValue())
+                .description(ratingDto.getDescription())
                 .user(user)
                 .recipe(recipe)
                 .build();
@@ -46,5 +51,10 @@ public class RatingServiceImpl implements RatingService {
         currentRecipeRatings.add(newRating);
         recipe.setRatings(currentRecipeRatings);
         ratingRepository.save(newRating);
+    }
+
+    @Override
+    public List<Rating> findRatingsByRecipe(Long recipeId) {
+        return ratingRepository.findByRecipe(recipeId);
     }
 }

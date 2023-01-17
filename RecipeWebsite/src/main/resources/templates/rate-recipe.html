@@ -12,11 +12,11 @@
 <div th:replace="~{fragments/secondary-header :: secondary-header(backUrl = |/recipes/search/result/${recipeId}|, showDownloadButton = false, downloadRecipeUrl = '#')}"></div>
 <div id="container">
     <div id="stars">
-        <form method="post" th:action="@{/recipes/rate/{recipeId}(recipeId = ${recipeId})}">
+        <form method="post" th:action="@{/recipes/rate/{recipeId}(recipeId = ${recipeId})}" th:object="${rating}">
             <fieldset>
                 <input type="radio" value="1" name="ratingValue" class="rating-radio-input">
                 <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
-                <input type="radio" value="2" name="ratingValue" class="rating-radio-input">
+                <input type="radio" value="2" name="ratingValue"   class="rating-radio-input">
                 <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
                 <input type="radio" value="3" name="ratingValue" class="rating-radio-input">
                 <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
@@ -25,6 +25,8 @@
                 <input type="radio" value="5" name="ratingValue" class="rating-radio-input">
                 <img th:src="@{/resources/assets/images/star-outline-64px.png}" alt="star icon" class="star">
             </fieldset>
+            <textarea th:field="*{description}"></textarea>
+            <p class="error-message" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
             <input type="submit" value="Rate" id="submit-button">
         </form>
     </div>

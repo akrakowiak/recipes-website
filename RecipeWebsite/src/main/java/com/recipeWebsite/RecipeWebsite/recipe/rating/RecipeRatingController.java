@@ -5,10 +5,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @Controller
 @RequiredArgsConstructor
@@ -20,13 +20,20 @@ public class RecipeRatingController {
     @GetMapping("/{recipeId}")
     public String rateRecipeView(@PathVariable("recipeId") Long recipeId, Model model) {
         model.addAttribute("recipeId", recipeId);
+        model.addAttribute("rating", new RatingAddDto());
         return "rate-recipe";
     }
 
     @PostMapping("/{recipeId}")
     public String rateRecipe(
-            @AuthenticationPrincipal User user, @PathVariable("recipeId") Long recipeId, Integer ratingValue) {
-        ratingService.rateRecipe(user.getId(), recipeId, ratingValue);
+            @AuthenticationPrincipal User user,
+            @PathVariable("recipeId") Long recipeId,
+            @Valid @ModelAttribute("rating") RatingAddDto ratingAddDto,
+            BindingResult bindingResult) {
+        if(bindingResult.hasErrors()) {
+            return "rate-recipe";
+        }
+        ratingService.rateRecipe(user.getId(), recipeId, ratingAddDto);
         return "redirect:/recipes/search/result/" + recipeId;
     }
 }

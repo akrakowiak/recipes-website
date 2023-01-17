@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -14,8 +15,17 @@ public interface RatingRepository extends JpaRepository<Rating, Long> {
             SELECT r
             FROM Rating r
             WHERE r.user.id = :userId
-            AND r.recipe.id = :recipeId""")
+            AND r.recipe.id = :recipeId
+            """)
     Optional<Rating> findByUserAndRecipe(
             @Param("userId") Long userId,
             @Param("recipeId") Long recipeId);
+
+
+    @Query("""
+            SELECT r
+            FROM Rating r
+            WHERE r.recipe.id = :recipeId
+            """)
+    List<Rating> findByRecipe(@Param("recipeId") Long recipeId);
 }

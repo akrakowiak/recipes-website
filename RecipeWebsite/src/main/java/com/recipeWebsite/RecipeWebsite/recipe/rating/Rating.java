@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import javax.persistence.*;
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
 import static javax.persistence.GenerationType.IDENTITY;
@@ -25,12 +26,18 @@ public class Rating {
     @Id
     @GeneratedValue(strategy = IDENTITY)
     private Long id;
+
     @Min(1) @Max(5)
     private Integer ratingValue;
+
+    @NotBlank(message = "Description must not be empty")
+    private String description;
+
     @NotNull
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
     @NotNull
     @ManyToOne
     @JoinColumn(name = "recipe_id")
