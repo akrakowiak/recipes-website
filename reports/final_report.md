@@ -9,7 +9,7 @@ Opisać co spowodowało takie zmiany
 W czasie tworzenia strony internetowej wpadliśmy na pomysł aby dodac funkcjonalnośc "dodane przepisów do ulubionych"
 
 # Analiza czasu pracy
-Opisać czy wstępne szacowania czasu pracy miały pokrycie w rzeczywistym czasie. Opisać przycyzny ewentualnych odstępstw.
+Generalnie wstępne pokrycie czasu miało pokrycie w pracach rzeczywistych. Jednak spędziliśmy trochę więcej czasu przy wyszukiwaniu błędów, testowaniu działania strony, poprawy jakości kodu i layoutu strony.
 
 
 # Opis aplikacji
