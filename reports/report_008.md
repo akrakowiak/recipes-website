@@ -30,6 +30,7 @@
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin -2.5)
 
 | Data |  Czas | Opis zadnia |
+|------|-------|--------------|
 |15.12.2022| 1.5h | Testy działania skryptów na stronie|
 |17.12.2022| 1h | Poprawa wyglądu i położenia niektórych elementów strony |
 
