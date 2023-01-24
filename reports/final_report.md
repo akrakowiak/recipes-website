@@ -13,4 +13,4 @@ Generalnie wstępne pokrycie czasu miało pokrycie w pracach rzeczywistych. Jedn
 
 
 # Opis aplikacji
-Strona posiada możliwość tworzenia stron, rejestracji, logowania
+Na naszej stronie można znaleźć różnego rodzaju dania do przygotowania. Nasza aplikacja umożliwia ludziom znalezienie swoich ulubionych potraw i odkrycie innych z możliwością wyszukiwania według własnej diety, na przykład: wegańskiej lub wegetariańskiej. Można również zapisywać własne przepisy, aby dzielić się nimi z innymi osobami. Jest wiele innych funkcjonalności, jak np. możliwość pobrania plików z daną potrawą lub zakładki wtedy nie trzeba będzie ich ponownie szukać. Strona została wykonana jako projekt na stopień informatyka, ale każdy może z niej korzystać na własną rękę, aby szukać, i zapisywać przepisy lub po prostu korzystać z jej innych funkcjonalności. Strona posiada możliwość tworzenia stron, rejestracji, logowania.
