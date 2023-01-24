@@ -2,7 +2,8 @@
 Została stworzona strona internetowa do wyszukiwania przepisów, wraz z bazą danych i połączeniem. Strona umożliwia dodawanie, komentowanie, ocenianie przepisów. Możliwe jest generowanie przepisów w pliku PDF. Został stworzony ekran główny, panel główny rejestracji, dwie wersje strony - dla zalogowanych i niezalogowanych, ekran do wrzucania przepisów, ekran wyświetlania przepisów, trzy ekrany.  Stworzyliśmy baze danych h2 oraz z tabelami, i podpielismy ją do strony internetowej. Strona oparta jest na javie HTML i CSS.
 
 # Różnice w stosunku do założeń pierwotnych
-Funkcja ulubione przepisy, w których uzytkownicy mogą dodawać przepisy do ulubionych. Strona jest zgodna z założeniami perwotnymi.
+Funkcja ulubione przepisy, w których uzytkownicy mogą dodawać przepisy do ulubionych. Strona jest zgodna z założeniami pierwotnymi. 
+Planowaliśmy wersję strony na urządzenia mobilne, ale niestety zabrakło nam na to czasu.
 
 ## Opis przyczyn zmian
 Opisać co spowodowało takie zmiany
