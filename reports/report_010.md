@@ -24,10 +24,12 @@
 | 16.01.2023 | 2h | Wyszukiwanie błędów w działaniu strony |
 | 17.01.2023 | 2h | Poprawa jakości i czytelności kodu |
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin -4)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
+| 16.01.2023 | 2h | Wyszukiwanie błędów w działaniu strony |
+| 17.01.2023 | 2h | Poprawa jakości i czytelności kodu |
 
 
 **2023-01-18** - **2023-01-24**
@@ -41,4 +43,5 @@ Usprawnienia w działaniu strony
 
 ### Karpiński Bartosz (szacowana liczba godzin -4)
 Usprawnianie działania strony
-### Komorowski Krzysztof (szacowana liczba godzin -)
+### Komorowski Krzysztof (szacowana liczba godzin -4)
+Usprawnienia działania skryptów strony
