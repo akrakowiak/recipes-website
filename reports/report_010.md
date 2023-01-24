@@ -17,11 +17,12 @@
 | 17.01.2023 | 2h | Poprawa jakości i czytelności kodu |
 
 
-### Krakowiak Adam (łączna liczba przepracowanych godzin -)
+### Krakowiak Adam (łączna liczba przepracowanych godzin - 4)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
-
+| 16.01.2023 | 2h | Wyszukiwanie błędów w działaniu strony |
+| 17.01.2023 | 2h | Poprawa jakości i czytelności kodu |
 
 ### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
 
@@ -32,7 +33,8 @@
 **2023-01-18** - **2023-01-24**
 Dokończenie funkcji edycji przepisu i poprawa responsywności strony
 
-### Krakowiak Adam (szacowana liczba godzin -)
+### Krakowiak Adam (szacowana liczba godzin -4)
+Usprawnienia w działaniu strony
 
 ### Czyżewski Mateusz (szacowana liczba godzin - 3)
 - Wykonanie funkcji edytowania przepisu
