@@ -21,7 +21,9 @@
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin -3)
 
 | Data |  Czas | Opis zadnia |
-|------|-------|--------------|
+| 21.01.2023 | 1h | Ulepszenie działania strony |
+| 22.01.2023 | 1h | Ulepszenie działania strony |
+| 24.01.2023 | 1h | Ulepszenie działania strony |
