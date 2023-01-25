@@ -27,10 +27,12 @@
 | 17.12.2022 | 2h | Ukończenie strony z ilością składników do danego przepisu |
 | 18.12.2022 | 1.5h | Testy związane z działaniem strony z ilością składników dla przepisu |
 
-### Komorowski Krzysztof (łączna liczba przepracowanych godzin -)
+### Komorowski Krzysztof (łączna liczba przepracowanych godzin -2.5)
 
 | Data |  Czas | Opis zadnia |
 |------|-------|--------------|
+|15.12.2022| 1.5h | Testy działania skryptów na stronie|
+|17.12.2022| 1h | Poprawa wyglądu i położenia niektórych elementów strony |
 
 
 **2022-12-21** - **2022-12-27**
@@ -45,5 +47,5 @@ Dokończenie funkcji oceny przepisu, praca nad ekranem wyświetlania przepisów 
 ### Karpiński Bartosz (szacowana liczba godzin -4)
 - Testowanie i wyszukiwanie błędów w działaniu strony
 
-### Komorowski Krzysztof (szacowana liczba godzin -)
-- 
+### Komorowski Krzysztof (szacowana liczba godzin -4)
+- Dalsze poprawki w kodzie strony internetowej
