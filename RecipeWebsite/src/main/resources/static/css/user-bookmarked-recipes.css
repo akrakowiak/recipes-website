@@ -28,6 +28,25 @@ body {
     margin-top: 20px;
 }
 
+@media screen and (max-width: 650px) {
+    #container {
+        width: 450px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    #container {
+        width: 350px;
+    }
+}
+
 h2 {
     margin: 10px 0 5px 0;
+}
+
+@media screen and (max-width: 650px) {
+    h2 {
+        font-size: 17px;
+        font-weight: bold;
+    }
 }

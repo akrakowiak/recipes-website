@@ -62,8 +62,8 @@ public class InitialDataLoader {
     );
 
     private static final Set<String> RECIPES_TO_RETRIEVE = Set.of(
-            "pizza"
-//            "burger",
+//            "pizza",
+            "burger"
 //            "sushi",
 //            "kebab",
 //            "pasta",

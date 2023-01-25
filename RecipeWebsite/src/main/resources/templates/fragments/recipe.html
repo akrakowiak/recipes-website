@@ -7,8 +7,8 @@
                 background-repeat: no-repeat;
                 background-position: center;|">
             <form method="post" th:action="@{/recipes/{id}/toggle-bookmark-status(id = ${recipe.id})}">
-                <div class="triangle">
-                <img alt="bookmark icon" th:src="@{(${bookmarkedRecipesId != null} AND ${#lists.contains(bookmarkedRecipesId, recipe.id)}) ? '/resources/assets/images/bookmark-filled-icon.png' : '/resources/assets/images/bookmark-outline-icon.png'}" class="bookmark-icon" sec:authorize="hasRole('ROLE_USER')">
+                <div class="triangle" sec:authorize="hasRole('ROLE_USER')">
+                <img alt="bookmark icon" th:src="@{(${bookmarkedRecipesId != null} AND ${#lists.contains(bookmarkedRecipesId, recipe.id)}) ? '/resources/assets/images/bookmark-filled-icon.png' : '/resources/assets/images/bookmark-outline-icon.png'}" class="bookmark-icon">
                 </div>
                 <input type="submit" class="bookmark-submit-button">
             </form>

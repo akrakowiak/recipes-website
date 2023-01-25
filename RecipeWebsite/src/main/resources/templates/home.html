@@ -6,10 +6,31 @@
     <th:block th:insert="~{fragments/app-properties :: app-properties}"></th:block>
     <link rel="stylesheet" th:href="@{/resources/css/home-view-style.css}">
     <link rel="stylesheet" th:href="@{/resources/css/logo-style.css}">
+    <link rel="stylesheet" th:href="@{/resources/assets/animations/hamburgers.css}">
+    <script th:src="@{/resources/js/hamburger-animation.js}"></script>
 </head>
 <body>
 <div id="header">
+    <div id="dropdown-menu">
+        <div id="dropdown-anchors">
+            <a href="#" th:href="@{/recipes/search}">Search recipe</a>
+            <a th:href="@{/recipes/created-by-user}" sec:authorize="hasRole('ROLE_USER')">Your recipes</a>
+            <a th:href="@{/recipes/bookmarked-by-user}" sec:authorize="hasRole('ROLE_USER')">Bookmarked recipes</a>
+            <a th:href="@{/recipes/save}" sec:authorize="isAuthenticated()">Add recipe</a>
+            <a th:href="@{/about-application}">About application</a>
+            <a href="#" th:href="@{/login}" sec:authorize="!isAuthenticated()">Sign in</a>
+            <form method="post" action="#" th:action="@{/logout}" sec:authorize="hasRole('ROLE_USER')">
+                <input type="submit" value="Sign out">
+            </form>
+        </div>
+    </div>
+    <button class="hamburger hamburger--collapse" type="button">
+          <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+          </span>
+    </button>
     <div th:replace="~{fragments/logo :: logo}"></div>
+    <div id="flex-position-box"></div>
     <div id="header-center-options">
         <a th:href="@{/recipes/created-by-user}" sec:authorize="hasRole('ROLE_USER')">Your recipes</a>
         <a th:href="@{/recipes/bookmarked-by-user}" sec:authorize="hasRole('ROLE_USER')">Bookmarked recipes</a>
@@ -24,9 +45,9 @@
         <a th:href="@{/recipes/save}">
             <button id="add-recipe-button" sec:authorize="isAuthenticated()">Add recipe</button>
         </a>
-        <button id="login-button" sec:authorize="!isAuthenticated()">
-            <a href="#" th:href="@{/login}">Sign in</a>
-        </button>
+            <a href="#" th:href="@{/login}" sec:authorize="!isAuthenticated()">
+                <button id="login-button">Sign in</button>
+            </a>
         <form method="post" action="#" th:action="@{/logout}" sec:authorize="hasRole('ROLE_USER')">
             <input type="submit" id="logout-button" value="Sign out">
         </form>

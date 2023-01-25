@@ -21,6 +21,18 @@ body {
     margin-top: 20px;
 }
 
+@media screen and (max-width: 650px) {
+    #container {
+        width: 450px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    #container {
+        width: 350px;
+    }
+}
+
 .recipe {
     display: flex;
     flex-direction: column;
@@ -78,6 +90,14 @@ body {
     padding: 20px 0;
 }
 
+@media screen and (max-width: 650px) {
+    .recipe-menu{
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 30px;
+    }
+}
+
 .update-recipe-button,
 .delete-recipe-button {
     background-color: #fff;
@@ -97,6 +117,13 @@ body {
 .update-recipe-button {
     border: 4px solid #4a9441;
     color: #4a9441;
+}
+
+@media screen and (max-width: 650px) {
+    .update-recipe-button {
+        margin: 15px 0;
+        width: 100%;
+    }
 }
 
 .delete-recipe-button {
@@ -157,6 +184,18 @@ h2 {
     padding-bottom: 20px;
 }
 
+@media screen and (max-width: 650px) {
+    .modal-menu {
+        width: 450px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .modal-menu {
+        width: 350px;
+    }
+}
+
 .modal-navbar {
     width: 100%;
     height: 35px;
@@ -186,6 +225,12 @@ h2 {
 .modal-header {
     font-size: 25px;
     margin-top: 20px;
+}
+
+@media screen and (max-width: 500px) {
+    .modal-header {
+        font-size: 20px;
+    }
 }
 
 .modal-content {

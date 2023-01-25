@@ -29,6 +29,12 @@ body {
   padding-bottom: 30px;
 }
 
+@media screen and (max-width: 400px) {
+    #container {
+        border-radius: 0;
+    }
+}
+
 #container > form {
   display: flex;
   flex-direction: column;
